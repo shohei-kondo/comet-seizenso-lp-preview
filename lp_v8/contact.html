@@ -195,12 +195,13 @@
           </form>
         </div>
 
-        <!-- Complete View (shown after client-side validation passes; no actual POST yet) -->
+        <!-- Complete View (shown after successful submission or demo validation) -->
         <div class="contact-complete" id="contact-complete-view" hidden>
           <h1 class="contact-complete__title">送信完了</h1>
           <p class="contact-complete__text">
             お問い合わせありがとうございました。<br>
-            ご入力のメールアドレスに面談のご案内をお送りしました。<br class="pc-only">メール内のリンクからご都合のいい日時をお選びください。
+            ご入力のメールアドレスに、受付完了のメールをお送りしました。<br>
+            面談日程のご案内は、担当より改めてご連絡いたします。
           </p>
           <a href="index.html" class="btn-cta btn-cta--primary contact-complete__btn">TOPへ戻る</a>
         </div>
@@ -427,7 +428,7 @@
       });
 
       /* --------------------------------------------------------------------
-         3. Client-side Validation & Complete View Switch (no POST)
+         3. Validation, Demo Mode & PHP Submission
          -------------------------------------------------------------------- */
       var form = document.getElementById('contact-form');
       var formView = document.getElementById('contact-form-view');
@@ -435,60 +436,169 @@
       var nameInput = document.getElementById('contact-name');
       var emailInput = document.getElementById('contact-email');
       var privacyCheck = document.getElementById('contact-privacy');
-      var errName = document.getElementById('error-name');
-      var errEmail = document.getElementById('error-email');
-      var errPrivacy = document.getElementById('error-privacy');
+      if (!form) return;
+      var telInput = document.getElementById('contact-tel');
+      var messageInput = document.getElementById('contact-message');
+      var submitButton = form.querySelector('button[type="submit"]');
+      var sending = false;
+      var hostname = location.hostname.toLowerCase();
+      var demoMode = !hostname || hostname === 'localhost' || hostname === '127.0.0.1' || /\.github\.io$/.test(hostname);
+      var inputs = { name: nameInput, email: emailInput, tel: telInput, message: messageInput, privacy_agreed: privacyCheck };
+      var errors = {
+        name: document.getElementById('error-name'),
+        email: document.getElementById('error-email'),
+        privacy_agreed: document.getElementById('error-privacy')
+      };
 
-      function validate() {
-        var valid = true;
-        var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      // Add invisible transport fields without changing the existing form layout.
+      function hiddenField(name) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        form.appendChild(input);
+        return input;
+      }
+      var simField = hiddenField('sim_result');
+      var csrfField = hiddenField('csrf_token');
+      var trapWrap = document.createElement('div');
+      trapWrap.setAttribute('aria-hidden', 'true');
+      trapWrap.style.position = 'absolute';
+      trapWrap.style.left = '-10000px';
+      trapWrap.style.width = '1px';
+      trapWrap.style.height = '1px';
+      trapWrap.style.overflow = 'hidden';
+      var trapLabel = document.createElement('label');
+      trapLabel.textContent = 'この欄には入力しないでください';
+      var trap = document.createElement('input');
+      trap.type = 'text';
+      trap.name = 'website';
+      trap.tabIndex = -1;
+      trap.autocomplete = 'off';
+      trapLabel.appendChild(trap);
+      trapWrap.appendChild(trapLabel);
+      form.appendChild(trapWrap);
 
-        if (!nameInput.value.trim()) {
-          errName.textContent = 'お名前をご入力ください。';
-          nameInput.classList.add('is-error');
-          valid = false;
+      ['tel', 'message', 'form'].forEach(function (key) {
+        var error = document.createElement('p');
+        error.id = 'error-' + key;
+        error.className = 'form-error';
+        error.setAttribute('role', 'alert');
+        if (key === 'form') {
+          error.tabIndex = -1;
+          form.appendChild(error);
         } else {
-          errName.textContent = '';
-          nameInput.classList.remove('is-error');
+          inputs[key].parentNode.appendChild(error);
         }
+        errors[key] = error;
+      });
+      Object.keys(inputs).forEach(function (key) {
+        inputs[key].setAttribute('aria-describedby', errors[key].id);
+      });
 
-        if (!emailInput.value.trim()) {
-          errEmail.textContent = 'メールアドレスをご入力ください。';
-          emailInput.classList.add('is-error');
-          valid = false;
-        } else if (!emailPattern.test(emailInput.value.trim())) {
-          errEmail.textContent = '正しい形式のメールアドレスをご入力ください。';
-          emailInput.classList.add('is-error');
-          valid = false;
-        } else {
-          errEmail.textContent = '';
-          emailInput.classList.remove('is-error');
+      function textValue(value) {
+        if (value === null) return '';
+        if (Array.isArray(value)) return value.map(textValue).join(' / ');
+        if (typeof value === 'object') {
+          return Object.keys(value).map(function (key) { return key + '：' + textValue(value[key]); }).join('\n');
         }
-
-        if (!privacyCheck.checked) {
-          errPrivacy.textContent = 'プライバシーポリシーへの同意が必要です。';
-          valid = false;
-        } else {
-          errPrivacy.textContent = '';
-        }
-
-        return valid;
+        return String(value);
+      }
+      // Serialize the same snapshot that is displayed above, including nested results.
+      simField.value = typeof raw === 'string' && raw.trim() ? raw : '';
+      if (simField.value) {
+        try { simField.value = textValue(JSON.parse(simField.value)); } catch (e) { /* plain text */ }
       }
 
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          if (!validate()) {
-            var firstErr = form.querySelector('.is-error, #contact-privacy');
-            if (firstErr) firstErr.focus();
-            return;
-          }
-          // Do not send data (backend PHP will be integrated later using data-endpoint="api/send.php")
-          formView.hidden = true;
-          completeView.hidden = false;
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+      function clearErrors() {
+        Object.keys(errors).forEach(function (key) { errors[key].textContent = ''; });
+        Object.keys(inputs).forEach(function (key) {
+          inputs[key].classList.remove('is-error');
+          inputs[key].removeAttribute('aria-invalid');
         });
       }
+
+      function showErrors(messages) {
+        var first = null;
+        Object.keys(messages).forEach(function (key) {
+          var target = errors[key] || errors.form;
+          var message = typeof messages[key] === 'string' ? messages[key] : '入力内容を確認して、もう一度送信してください。';
+          target.textContent += (target.textContent ? '\n' : '') + message;
+          if (inputs[key]) {
+            inputs[key].classList.add('is-error');
+            inputs[key].setAttribute('aria-invalid', 'true');
+          }
+          if (!first) first = inputs[key] || errors.form;
+        });
+        if (first) first.focus();
+      }
+
+      function lengthOf(value) { return Array.from(value).length; }
+
+      function validate() {
+        var messages = {};
+        var limits = { name: 100, email: 254, tel: 20, message: 3000 };
+        var labels = { name: 'お名前', email: 'メールアドレス', tel: '電話番号', message: 'ご相談内容' };
+        Object.keys(limits).forEach(function (key) {
+          if (lengthOf(inputs[key].value) > limits[key]) messages[key] = labels[key] + 'は' + limits[key] + '字以内でご入力ください。';
+        });
+        if (!nameInput.value.trim()) messages.name = 'お名前をご入力ください。';
+        else if (/[\r\n\x00-\x1F\x7F]/.test(nameInput.value.trim())) messages.name = 'お名前には改行や制御文字を使用できません。';
+        if (!emailInput.value.trim()) messages.email = 'メールアドレスをご入力ください。';
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim()) || /[\x00-\x1F\x7F]/.test(emailInput.value.trim())) messages.email = '正しい形式のメールアドレスをご入力ください。';
+        if (telInput.value.trim() && !/^[0-9+() \-]+$/.test(telInput.value.trim())) messages.tel = '電話番号は数字・ハイフン・空白・括弧・プラス記号でご入力ください。';
+        if (!privacyCheck.checked) messages.privacy_agreed = 'プライバシーポリシーへの同意が必要です。';
+        if (lengthOf(simField.value) > 5000) messages.sim_result = 'シミュレーション結果は5000字以内で送信してください。条件を変えて再度お試しください。';
+        showErrors(messages);
+        return Object.keys(messages).length === 0;
+      }
+
+      function complete() {
+        try { sessionStorage.removeItem('comet_sim_result'); } catch (e) { /* storage unavailable */ }
+        formView.hidden = true;
+        completeView.hidden = false;
+        var title = completeView.querySelector('h1');
+        if (title) { title.setAttribute('tabindex', '-1'); title.focus(); }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (sending) return;
+        clearErrors();
+        if (!validate()) return;
+        sending = true;
+        submitButton.disabled = true;
+        form.setAttribute('aria-busy', 'true');
+        try {
+          if (demoMode) {
+            console.log('デモモード：メールは送信せず、完了表示に切り替えます。');
+            complete();
+            return;
+          }
+          var endpoint = form.getAttribute('data-endpoint');
+          var tokenEndpoint = endpoint.replace(/[^/]+$/, 'token.php');
+          var tokenResponse = await fetch(tokenEndpoint, { credentials: 'same-origin', cache: 'no-store' });
+          var tokenData = await tokenResponse.json();
+          if (!tokenResponse.ok || tokenData.ok !== true || typeof tokenData.token !== 'string' || !tokenData.token) {
+            showErrors(tokenData.errors && Object.keys(tokenData.errors).length ? tokenData.errors : { _form: '送信の準備に失敗しました。もう一度お試しください。' });
+            return;
+          }
+          csrfField.value = tokenData.token;
+          var response = await fetch(endpoint, { method: 'POST', credentials: 'same-origin', body: new FormData(form) });
+          var result = await response.json();
+          if (!response.ok || result.ok !== true) {
+            showErrors(result.errors && Object.keys(result.errors).length ? result.errors : { _form: '送信できませんでした。時間をおいてもう一度お試しください。' });
+            return;
+          }
+          complete();
+        } catch (error) {
+          showErrors({ _form: '送信結果を確認できませんでした。通信環境をご確認ください。すでに受付メールが届いている場合は、再送信せず担当からの連絡をお待ちください。' });
+        } finally {
+          sending = false;
+          submitButton.disabled = false;
+          form.removeAttribute('aria-busy');
+        }
+      });
     })();
   </script>
 </body>
