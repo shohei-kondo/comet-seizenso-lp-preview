@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 34 34">
+  <defs>
+    <style>
+      .cls-1 {
+        mask: url(#mask);
+      }
+
+      .cls-2 {
+        fill: #577315;
+      }
+
+      .cls-3 {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2.67px;
+      }
+
+      .cls-4 {
+        fill: #fff;
+      }
+    </style>
+    <mask id="mask" x="7.67" y="11.67" width="18.1" height="11.55" maskUnits="userSpaceOnUse">
+      <g id="stroke1_10548_167964" data-name="stroke1 10548 167964">
+        <path id="stroke0_10548_167964-2" data-name="stroke0 10548 167964" class="cls-4" d="M16.74,19.1l5.77-5.78q.34-.34.79-.32t.8.36.34.81-.34.81l-6.56,6.56q-.34.34-.8.34-.47,0-.81-.34l-6.59-6.59q-.34-.34-.34-.8,0-.45.34-.79.34-.34.81-.34.47,0,.81.34L16.74,19.1Z"/>
+      </g>
+    </mask>
+  </defs>
+  <g id="_レイヤー_1-2" data-name="レイヤー 1">
+    <circle class="cls-2" cx="17" cy="17" r="17"/>
+    <path id="stroke0_10548_167964" data-name="stroke0 10548 167964" class="cls-4" d="M16.74,19.1l5.77-5.78q.34-.34.79-.32t.8.36.34.81-.34.81l-6.56,6.56q-.34.34-.8.34-.47,0-.81-.34l-6.59-6.59q-.34-.34-.34-.8,0-.45.34-.79.34-.34.81-.34.47,0,.81.34L16.74,19.1Z"/>
+    <g class="cls-1">
+      <path class="cls-3" d="M16.74,19.1l5.77-5.78q.34-.34.79-.32t.8.36.34.81-.34.81l-6.56,6.56q-.34.34-.8.34-.47,0-.81-.34l-6.59-6.59q-.34-.34-.34-.8,0-.45.34-.79.34-.34.81-.34.47,0,.81.34L16.74,19.1Z"/>
+    </g>
+  </g>
+</svg>

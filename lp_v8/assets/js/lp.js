@@ -1,0 +1,148 @@
+/* ==========================================================================
+   COMET 生前式 — LP Script (index.html)
+   FV slideshow, Feature thumbnail switcher & SP carousels, FAQ accordion.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------------------------------------------------
+     1. FV Slideshow (3 slides, slow crossfade + Ken Burns zoom)
+     ------------------------------------------------------------------------ */
+  var fvSlides = document.querySelectorAll('.fv__slide');
+  if (fvSlides.length > 1 && !prefersReduced) {
+    var currentSlide = 0;
+    setInterval(function () {
+      var prevSlide = currentSlide;
+      currentSlide = (currentSlide + 1) % fvSlides.length;
+      fvSlides[prevSlide].classList.remove('is-active');
+      fvSlides[prevSlide].classList.add('is-prev');
+      fvSlides[currentSlide].classList.remove('is-prev');
+      fvSlides[currentSlide].classList.add('is-active');
+    }, 6000);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Feature PC Thumbnail -> Main Photo Interactive Switcher
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
+    var mainImg = gallery.querySelector('[data-gallery-main]');
+    var thumbs = gallery.querySelectorAll('[data-gallery-thumb]');
+    if (!mainImg || !thumbs.length) return;
+
+    thumbs.forEach(function (thumbBtn) {
+      thumbBtn.addEventListener('click', function () {
+        var thumbImg = thumbBtn.querySelector('img');
+        if (!thumbImg) return;
+        var prevSrc = mainImg.getAttribute('src');
+        var prevAlt = mainImg.getAttribute('alt');
+        var nextSrc = thumbImg.getAttribute('src');
+        var nextAlt = thumbImg.getAttribute('alt');
+
+        mainImg.style.opacity = '0.35';
+        setTimeout(function () {
+          mainImg.setAttribute('src', nextSrc);
+          mainImg.setAttribute('alt', nextAlt);
+          thumbImg.setAttribute('src', prevSrc);
+          thumbImg.setAttribute('alt', prevAlt);
+          mainImg.style.opacity = '1';
+        }, 160);
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     3. Feature SP Carousels (prev/next buttons, dots, touch swipe)
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
+    var track = carousel.querySelector('.feature-carousel__track');
+    var slides = carousel.querySelectorAll('.feature-carousel__slide');
+    var prevBtn = carousel.querySelector('.feature-carousel__btn--prev');
+    var nextBtn = carousel.querySelector('.feature-carousel__btn--next');
+    var dots = carousel.querySelectorAll('.feature-carousel__dot');
+    if (!track || slides.length <= 1) return;
+
+    var index = 0;
+    var gap = 14;
+    var startX = 0;
+    var dragging = false;
+
+    function goTo(newIndex) {
+      index = (newIndex + slides.length) % slides.length;
+      var slideWidth = slides[0].getBoundingClientRect().width;
+      var offset = index * (slideWidth + gap);
+      track.style.transform = 'translateX(' + -offset + 'px)';
+      dots.forEach(function (dot, i) {
+        var active = i === index;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        goTo(index - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        goTo(index + 1);
+      });
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        goTo(i);
+      });
+    });
+
+    track.addEventListener(
+      'touchstart',
+      function (e) {
+        if (!e.touches.length) return;
+        startX = e.touches[0].clientX;
+        dragging = true;
+      },
+      { passive: true }
+    );
+
+    track.addEventListener(
+      'touchend',
+      function (e) {
+        if (!dragging || !e.changedTouches.length) return;
+        dragging = false;
+        var diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 36) {
+          goTo(diff < 0 ? index + 1 : index - 1);
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'resize',
+      function () {
+        goTo(index);
+      },
+      { passive: true }
+    );
+  });
+
+  /* ------------------------------------------------------------------------
+     4. FAQ Accordion (first item open by default)
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('.faq-item').forEach(function (item) {
+    var trigger = item.querySelector('.faq-item__trigger');
+    var panel = item.querySelector('.faq-item__panel');
+    if (!trigger || !panel) return;
+
+    trigger.addEventListener('click', function () {
+      var isOpen = item.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      panel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    });
+  });
+})();
