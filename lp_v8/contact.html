@@ -572,6 +572,17 @@
         try {
           if (demoMode) {
             console.log('デモモード：メールは送信せず、完了表示に切り替えます。');
+            var demoNote = document.getElementById('contact-demo-note');
+            if (!demoNote) {
+              demoNote = document.createElement('p');
+              demoNote.id = 'contact-demo-note';
+              demoNote.className = 'contact-complete__text';
+              demoNote.style.color = '#b42318';
+              demoNote.style.fontWeight = '700';
+              demoNote.textContent = '※確認用のテストページのため、実際には送信されていません（メールも届きません）。';
+              var completeText = document.querySelector('#contact-complete-view .contact-complete__text');
+              if (completeText) completeText.insertAdjacentElement('afterend', demoNote);
+            }
             complete();
             return;
           }
