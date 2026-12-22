@@ -1035,7 +1035,7 @@ body[data-sim-variant="b"] .sim-select-count[hidden] {
   display: none;
 }
 
-body[data-sim-variant="b"] .sim-choice {
+body[data-sim-variant="b"] .sim-panel[data-select="multi"] .sim-choice {
   justify-content: flex-start;
   text-align: left;
   gap: 12px;
@@ -1043,7 +1043,7 @@ body[data-sim-variant="b"] .sim-choice {
   padding-right: 16px;
 }
 
-body[data-sim-variant="b"] .sim-choice::before {
+body[data-sim-variant="b"] .sim-panel[data-select="multi"] .sim-choice::before {
   content: "";
   flex-shrink: 0;
   width: 18px;
@@ -1051,15 +1051,6 @@ body[data-sim-variant="b"] .sim-choice::before {
   border: 2px solid currentColor;
   background-color: transparent;
   box-sizing: border-box;
-}
-
-body[data-sim-variant="b"] .sim-panel[data-select="single"] .sim-choice::before {
-  border-radius: 50%;
-}
-
-body[data-sim-variant="b"] .sim-panel[data-select="single"] .sim-choice.is-selected::before,
-body[data-sim-variant="b"] .sim-panel[data-select="single"] .sim-choice[aria-selected="true"]::before {
-  background-image: radial-gradient(circle, currentColor 0 4px, transparent 5px);
 }
 
 body[data-sim-variant="b"] .sim-panel[data-select="multi"] .sim-choice::before {
@@ -1271,9 +1262,9 @@ body[data-sim-variant="b"] .sim-panel[data-select="multi"] .sim-choice[aria-pres
   }
 }
 
-/* B版 SP：記号のぶん文字幅が狭くなり「盛り込/み、」のように折り返すため、文字を少し小さく（リーダー調整） */
+/* B版 SP（複数選択のみ）：記号のぶん文字幅が狭くなり「盛り込/み、」のように折り返すため、文字を少し小さく（リーダー調整） */
 @media (max-width: 767px) {
-  body[data-sim-variant="b"] .sim-choice {
+  body[data-sim-variant="b"] .sim-panel[data-select="multi"] .sim-choice {
     font-size: 14px;
     letter-spacing: 0;
     gap: 10px;
