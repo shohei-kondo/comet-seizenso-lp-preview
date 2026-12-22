@@ -1,16 +1,22 @@
 /* ==========================================================================
-   COMET 生前式 — Simulation logic (provisional, 2026-12-22)
+   COMET 生前式 — Simulation logic (provisional, 2026-12-22 / W20b)
    Answers stay in memory. sessionStorage is written only on consult.
+   Internal keys q1=人数 q2=会場 q3=やりたいこと q4=大切にしたいこと stay.
+   Visual order (W20b): Q1 想い → Q2 やりたいこと → Q3 会場 → Q4 人数.
    ========================================================================== */
 
 (function () {
   "use strict";
 
+  var AUTO_MS = 3000;
+  var VARIANT = (document.body && document.body.getAttribute("data-sim-variant")) || "a";
+
+  /* Visual step 1–4 → illustration of the matching topic */
   var ILLUST = {
-    1: "assets/img/sim/illust_q1.webp",
-    2: "assets/img/sim/illust_q2.webp",
-    3: "assets/img/sim/illust_q3.webp",
-    4: "assets/img/sim/illust_q4.webp"
+    1: "assets/img/sim/illust_q4.webp",
+    2: "assets/img/sim/illust_q3.webp",
+    3: "assets/img/sim/illust_q2.webp",
+    4: "assets/img/sim/illust_q1.webp"
   };
 
   var Q1 = {
@@ -136,6 +142,8 @@
 
   var state = blankState();
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var autoTimer = null;
+  var autoEndsAt = 0;
 
   function blankState() {
     return { step: 1, q1: null, q2: null, q3: [], q3Other: "", q4: null };
@@ -268,6 +276,7 @@
     }
 
     var netLabel = net <= 0 ? "会費の範囲で収まる目安" : yenManWave(net);
+    var peopleContact = a1 ? a1.people + (a1.note ? "（" + a1.note.replace(/^※/, "") + "）" : "") : "";
 
     return {
       peopleCount: count,
@@ -302,10 +311,10 @@
       breakdown: breakdown,
       discussOnly: discussOnly,
       contact: {
-        "人数": a1 ? a1.people + (a1.note ? "（" + a1.note.replace(/^※/, "") + "）" : "") : "",
-        "会場": a2 ? a2.label : "",
-        "やりたいこと": wantLabels.join(" / "),
         "大切にしたいこと": a4 ? a4.label : "",
+        "やりたいこと": wantLabels.join(" / "),
+        "会場": a2 ? a2.label : "",
+        "人数": peopleContact,
         "会のかたち": a4 ? a4.title : "",
         "参考価格": yenManWave(ref),
         "基本料金": yenMan(base),
@@ -328,16 +337,84 @@
   var backBtn = document.getElementById("sim-back");
   var backSpacer = document.getElementById("sim-back-spacer");
   var nextBtn = document.getElementById("sim-next");
+  var nextLabel = nextBtn ? nextBtn.querySelector(".sim-next__label") : null;
   var otherWrap = document.getElementById("sim-other");
   var otherPanel = document.getElementById("sim-other-panel");
   var otherInput = document.getElementById("sim-other-input");
+  var countEl = document.getElementById("sim-select-count");
+  var liveEl = document.getElementById("sim-auto-live");
 
   function hasAnswer(step) {
-    if (step === 1) return !!state.q1;
-    if (step === 2) return !!state.q2;
-    if (step === 3) return state.q3.length > 0;
-    if (step === 4) return !!state.q4;
+    if (step === 1) return !!state.q4;
+    if (step === 2) return state.q3.length > 0;
+    if (step === 3) return !!state.q2;
+    if (step === 4) return !!state.q1;
     return false;
+  }
+
+  function otherInputActive() {
+    return !!(otherInput && document.activeElement === otherInput);
+  }
+
+  function clearAuto() {
+    if (autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+    autoEndsAt = 0;
+    if (nextBtn) nextBtn.classList.remove("is-auto");
+  }
+
+  function announceAuto() {
+    if (!liveEl) return;
+    liveEl.textContent = "";
+    var msg = state.step === 4 ? "3秒後に結果を表示します" : "3秒後に次の質問へ進みます";
+    window.setTimeout(function () {
+      if (liveEl && autoTimer) liveEl.textContent = msg;
+    }, 20);
+  }
+
+  function startAuto() {
+    var wasRunning = !!autoTimer;
+    clearAuto();
+    if (!hasAnswer(state.step)) return;
+    if (otherInputActive()) return;
+    if (resultView && !resultView.hidden) return;
+
+    if (!wasRunning) announceAuto();
+
+    if (!prefersReduced && nextBtn) {
+      nextBtn.classList.remove("is-auto");
+      void nextBtn.offsetWidth;
+      nextBtn.classList.add("is-auto");
+    }
+
+    autoEndsAt = Date.now() + AUTO_MS;
+    autoTimer = window.setTimeout(function () {
+      autoTimer = null;
+      autoEndsAt = 0;
+      if (nextBtn) nextBtn.classList.remove("is-auto");
+      if (otherInputActive()) return;
+      if (!hasAnswer(state.step)) return;
+      advance();
+    }, AUTO_MS);
+  }
+
+  function updateSelectMeta() {
+    if (!countEl) return;
+    if (VARIANT !== "b" || state.step !== 2) {
+      countEl.hidden = true;
+      countEl.textContent = "";
+      return;
+    }
+    var n = state.q3.length;
+    if (n > 0) {
+      countEl.hidden = false;
+      countEl.textContent = n + "つ選択中";
+    } else {
+      countEl.hidden = true;
+      countEl.textContent = "";
+    }
   }
 
   function updateProgress() {
@@ -352,9 +429,12 @@
     backBtn.hidden = state.step === 1;
     if (backSpacer) backSpacer.hidden = state.step !== 1;
     nextBtn.disabled = !hasAnswer(state.step);
-    nextBtn.innerHTML = state.step === 4
-      ? "結果をみる"
-      : '次へ <span aria-hidden="true">→</span>';
+    if (nextLabel) {
+      nextLabel.innerHTML = state.step === 4
+        ? "結果をみる"
+        : '次へ <span aria-hidden="true">→</span>';
+    }
+    updateSelectMeta();
   }
 
   function showPanel(step, animate) {
@@ -398,9 +478,11 @@
     if (otherWrap) otherWrap.classList.toggle("is-open", otherOn);
     if (otherPanel) otherPanel.hidden = !otherOn;
     if (otherInput && otherInput.value !== state.q3Other) otherInput.value = state.q3Other;
+    updateSelectMeta();
   }
 
   function goTo(step, animate) {
+    clearAuto();
     state.step = step;
     showPanel(step, animate !== false);
     updateProgress();
@@ -413,6 +495,12 @@
       if (!prefersReduced) window.scrollTo({ top: 0, behavior: "smooth" });
       else window.scrollTo(0, 0);
     }
+  }
+
+  function advance() {
+    if (!hasAnswer(state.step)) return;
+    if (state.step < 4) goTo(state.step + 1, true);
+    else showResult();
   }
 
   function selectQ1or2or4(q, value) {
@@ -450,6 +538,15 @@
     if (value === "other" && state.q3.indexOf("other") !== -1 && otherInput) {
       otherInput.focus();
     }
+  }
+
+  function afterChoice(q, value) {
+    if (q === 3 && value === "other" && state.q3.indexOf("other") !== -1) {
+      clearAuto();
+      return;
+    }
+    if (hasAnswer(state.step)) startAuto();
+    else clearAuto();
   }
 
   function renderResult() {
@@ -526,6 +623,7 @@
   }
 
   function showResult() {
+    clearAuto();
     renderResult();
     quizView.hidden = true;
     resultView.hidden = false;
@@ -534,8 +632,10 @@
   }
 
   function resetAll() {
+    clearAuto();
     state = blankState();
     if (otherInput) otherInput.value = "";
+    if (liveEl) liveEl.textContent = "";
     resultView.hidden = true;
     quizView.hidden = false;
     goTo(1, true);
@@ -549,12 +649,22 @@
       var value = btn.getAttribute("data-value");
       if (q === 3) toggleQ3(value);
       else selectQ1or2or4(q, value);
+      afterChoice(q, value);
     });
   });
 
   if (otherInput) {
     otherInput.addEventListener("input", function () {
       state.q3Other = otherInput.value;
+      clearAuto();
+    });
+    otherInput.addEventListener("focus", function () {
+      clearAuto();
+    });
+    otherInput.addEventListener("blur", function () {
+      if (state.step === 2 && state.q3.indexOf("other") !== -1 && hasAnswer(2)) {
+        startAuto();
+      }
     });
   }
 
@@ -562,16 +672,19 @@
   if (otherTitle) {
     otherTitle.addEventListener("click", function () {
       toggleQ3("other");
+      afterChoice(3, "other");
     });
   }
 
   nextBtn.addEventListener("click", function () {
     if (nextBtn.disabled) return;
-    if (state.step < 4) goTo(state.step + 1, true);
-    else showResult();
+    clearAuto();
+    advance();
   });
 
   backBtn.addEventListener("click", function () {
+    clearAuto();
+    if (liveEl) liveEl.textContent = "";
     if (state.step > 1) goTo(state.step - 1, true);
   });
 
@@ -627,13 +740,16 @@
     ];
     return cases.map(function (c) {
       var r = compute(c.answers);
+      var keys = Object.keys(r.contact);
+      var orderOk = keys[0] === "大切にしたいこと" && keys[1] === "やりたいこと" && keys[2] === "会場" && keys[3] === "人数";
       var ok =
         r.priceLabel === c.expect.price &&
         r.feeLabel === c.expect.fee &&
         r.netLabel === c.expect.net &&
         (!c.expect.venue || r.venueLabel === c.expect.venue) &&
-        (!c.expect.note || !!r.peopleNote);
-      return { name: c.name, ok: ok, got: { price: r.priceLabel, fee: r.feeLabel, net: r.netLabel, venue: r.venueLabel, note: r.peopleNote } };
+        (!c.expect.note || !!r.peopleNote) &&
+        orderOk;
+      return { name: c.name, ok: ok, got: { price: r.priceLabel, fee: r.feeLabel, net: r.netLabel, venue: r.venueLabel, note: r.peopleNote, keys: keys } };
     });
   }
 
@@ -648,7 +764,13 @@
     goTo: goTo,
     showResult: showResult,
     resetAll: resetAll,
-    selfCheck: selfCheck
+    selfCheck: selfCheck,
+    startAuto: startAuto,
+    clearAuto: clearAuto,
+    isAutoRunning: function () { return !!autoTimer; },
+    autoRemaining: function () { return autoTimer ? Math.max(0, autoEndsAt - Date.now()) : 0; },
+    variant: VARIANT,
+    AUTO_MS: AUTO_MS
   };
 
   updateProgress();

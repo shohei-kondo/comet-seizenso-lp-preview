@@ -351,6 +351,9 @@
 }
 
 .sim-next {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -371,15 +374,46 @@
     opacity 0.2s var(--ease-out);
 }
 
+.sim-next__fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-olive-dark);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sim-next.is-auto .sim-next__fill {
+  animation: sim-next-fill 3s linear forwards;
+}
+
+.sim-next__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .sim-next:hover:not(:disabled) {
   background-color: var(--color-white);
   color: var(--color-olive);
+}
+
+.sim-next:hover:not(:disabled) .sim-next__fill {
+  background-color: #e8eedc;
 }
 
 .sim-next:disabled {
   opacity: 0.4;
   cursor: not-allowed;
   box-shadow: none;
+}
+
+.sim-select-label,
+.sim-select-count {
+  display: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -948,6 +982,15 @@
   }
 }
 
+@keyframes sim-next-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sim-panel.is-active {
     animation: none;
@@ -958,6 +1001,79 @@
   .sim-breakdown__chevron {
     transition: none;
   }
+
+  .sim-next.is-auto .sim-next__fill {
+    animation: none;
+    transform: scaleX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Variant B — radio / checkbox marks (simulation_b.html)
+   -------------------------------------------------------------------------- */
+
+body[data-sim-variant="b"] .sim-select-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-olive);
+  text-align: center;
+}
+
+body[data-sim-variant="b"] .sim-select-count {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+body[data-sim-variant="b"] .sim-select-count[hidden] {
+  display: none;
+}
+
+body[data-sim-variant="b"] .sim-choice {
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+body[data-sim-variant="b"] .sim-choice::before {
+  content: "";
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  background-color: transparent;
+  box-sizing: border-box;
+}
+
+body[data-sim-variant="b"] .sim-panel[data-select="single"] .sim-choice::before {
+  border-radius: 50%;
+}
+
+body[data-sim-variant="b"] .sim-panel[data-select="single"] .sim-choice.is-selected::before,
+body[data-sim-variant="b"] .sim-panel[data-select="single"] .sim-choice[aria-selected="true"]::before {
+  background-image: radial-gradient(circle, currentColor 0 4px, transparent 5px);
+}
+
+body[data-sim-variant="b"] .sim-panel[data-select="multi"] .sim-choice::before {
+  border-radius: 4px;
+}
+
+body[data-sim-variant="b"] .sim-panel[data-select="multi"] .sim-choice.is-selected::before,
+body[data-sim-variant="b"] .sim-panel[data-select="multi"] .sim-choice[aria-pressed="true"]::before {
+  background-color: #fff;
+  border-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23577315' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.2l3 3 6-6.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px 12px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1152,5 +1268,16 @@
     font-size: 13px;
     gap: 6px;
     padding-inline: 8px;
+  }
+}
+
+/* B版 SP：記号のぶん文字幅が狭くなり「盛り込/み、」のように折り返すため、文字を少し小さく（リーダー調整） */
+@media (max-width: 767px) {
+  body[data-sim-variant="b"] .sim-choice {
+    font-size: 14px;
+    letter-spacing: 0;
+    gap: 10px;
+    padding-left: 14px;
+    padding-right: 14px;
   }
 }
