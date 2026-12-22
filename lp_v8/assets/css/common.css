@@ -726,6 +726,15 @@ figure {
   color: #111111;
 }
 
+a.site-footer__sns-icon {
+  transition: opacity 0.2s ease;
+}
+
+a.site-footer__sns-icon:hover,
+a.site-footer__sns-icon:focus-visible {
+  opacity: 0.6;
+}
+
 .site-footer__nav {
   background-color: var(--color-sage);
   border-radius: var(--radius-md);
