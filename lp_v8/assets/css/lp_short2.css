@@ -20,14 +20,12 @@
   .page-lp--bold .problem__marquee-track { gap: 12px; }
   .page-lp--bold .problem__marquee-item { width: 150px; height: 104px; border-radius: 12px; }
 
-  /* ---- 03 Offer：文を絞り、写真はアルバム風に重ねる ---- */
+  /* ---- 03 Offer：文は全部残し、写真はアルバム風に重ねる ---- */
   .page-lp--bold .offer__sky-zone { padding-top: 48px; padding-bottom: 16px; }
   .page-lp--bold .offer__intro { gap: 12px; margin-bottom: 20px; }
   .page-lp--bold .offer__eyebrow { font-size: 16px; }
   .page-lp--bold .offer__title { font-size: 29px; }
   .page-lp--bold .offer__intro-body { font-size: 15px; line-height: 1.7; gap: 8px; }
-  .page-lp--bold .offer__intro-body p:nth-child(-n + 2),
-  .page-lp--bold .offer__card-note,
   .page-lp--bold .offer__card-photo,
   .page-lp--bold .offer__photo-top,
   .page-lp--bold .offer__photo-left,
@@ -36,6 +34,7 @@
   .page-lp--bold .offer__card-top-label { font-size: 14px; margin-bottom: 0; }
   .page-lp--bold .offer__card-keyword { font-size: 25px; }
   .page-lp--bold .offer__card-sub { font-size: 15px; margin-bottom: 12px; }
+  .page-lp--bold .offer__card-note { font-size: 15px; line-height: 1.7; margin-bottom: 14px; }
   .page-lp--bold .offer__pill { font-size: 15px; padding: 8px 22px; }
   .page-lp--bold .offer__card-inner { padding: 28px 10px 14px; }
   .page-lp--bold .offer__card-inner-lead,
@@ -62,20 +61,7 @@
   .bold-album figure:nth-child(2) { left: 36%; top: 60px; width: 32%; height: 106px; transform: rotate(3deg); z-index: 2; }
   .bold-album figure:nth-child(3) { right: 0; top: 10px; width: 43%; height: 132px; transform: rotate(5deg); z-index: 1; }
 
-  /* 乾杯写真の上に締めの言葉を重ねる */
-  .page-lp--bold .offer__wavephoto-wrap { margin-top: -6px; }
-  .page-lp--bold .offer__wavephoto { height: 350px; object-position: 50% 20%; }
-  .page-lp--bold .offer__closing { background: none; min-height: 0; margin-top: -146px; padding: 0; height: 146px; z-index: 3; }
-  .page-lp--bold .offer__closing::before {
-    content: "";
-    position: absolute;
-    inset: -60px 0 0;
-    background: linear-gradient(to bottom, rgba(50, 68, 8, 0) 0%, rgba(50, 68, 8, 0.78) 45%, rgba(50, 68, 8, 0.9) 100%);
-  }
-  .page-lp--bold .offer__closing-title { position: relative; font-size: 19px; line-height: 1.6; color: #fff; padding-inline: 12px; }
-  .page-lp--bold .offer__closing-bottom { display: none; }
-
-  /* ---- 04 Feature：3つの見せ方（流れる帯／モザイク／3枚並べ） ---- */
+  /* ---- 04 Feature：3つの見せ方（自動で流れる帯／モザイク／3枚並べ） ---- */
   .page-lp--bold .feature { padding-top: 26px; }
   .page-lp--bold .feature__header { margin-bottom: 26px; }
   .page-lp--bold .feature__eyebrow { font-size: 16px; }
@@ -93,19 +79,13 @@
   .page-lp--bold .feature-carousel__btn,
   .page-lp--bold .feature-carousel__dots { display: none; }
 
-  .bold-strip {
-    display: flex !important;
-    gap: 10px;
-    margin: 0 -12px 14px;
-    padding: 0 12px;
-    list-style: none;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .bold-strip::-webkit-scrollbar { display: none; }
-  .bold-strip li { position: relative; flex: 0 0 164px; height: 122px; border-radius: 12px; overflow: hidden; }
-  .bold-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .bold-strip span {
+  /* 自動で流れる帯（JS 不要）。同じ並びを2組置き、1組ぶん動いたら先頭に戻る */
+  .bold-marquee { margin: 0 -12px 14px; overflow: hidden; }
+  .bold-marquee ul { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: boldMarquee 26s linear infinite; }
+  .bold-marquee li { flex: none; margin-right: 10px; }
+  .bold-marquee--venue li { position: relative; width: 164px; height: 122px; border-radius: 12px; overflow: hidden; }
+  .bold-marquee--venue img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bold-marquee--venue span {
     position: absolute;
     inset: auto 0 0;
     padding: 16px 10px 6px;
@@ -114,7 +94,8 @@
     color: #fff;
     background: linear-gradient(to bottom, rgba(40, 54, 6, 0), rgba(40, 54, 6, 0.82));
   }
-  .page-lp--bold .bold-strip + .feature-carousel { display: none; }
+  .page-lp--bold .bold-marquee--idea { margin: 14px -12px 0; }
+  .page-lp--bold .bold-marquee--venue + .feature-carousel { display: none; }
 
   .page-lp--bold .feature-carousel { margin-bottom: 14px; }
   .page-lp--bold .feature-carousel__viewport { padding: 0; }
@@ -124,21 +105,11 @@
   .page-lp--bold .feature-block:nth-of-type(2) .feature-carousel__slide:first-child { grid-row: span 2; }
   .page-lp--bold .feature-block:nth-of-type(3) .feature-carousel__track { grid-template: 128px / repeat(3, 1fr); }
 
-  .page-lp--bold .feature-ideas {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 8px;
-    margin: 14px -12px 0;
-    padding: 0 12px 4px;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-left: 12px;
-    scrollbar-width: none;
-  }
-  .page-lp--bold .feature-ideas::-webkit-scrollbar { display: none; }
-  .page-lp--bold .feature-idea,
-  .page-lp--bold .feature-idea:first-child {
-    flex: 0 0 136px;
+  .page-lp--bold ul.feature-ideas { display: none; }
+  .page-lp--bold .bold-marquee .feature-idea,
+  .page-lp--bold .bold-marquee .feature-idea:first-child {
+    width: 144px;
+    flex: none;
     flex-direction: column;
     justify-content: flex-start;
     gap: 6px;
@@ -147,9 +118,6 @@
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.6);
     text-align: center;
-    scroll-snap-align: start;
-    opacity: 1;
-    transform: none;
   }
   .page-lp--bold .feature-idea__icon { width: 58px; height: 58px; padding: 6px; }
   .page-lp--bold .feature-idea__text { font-size: 13px; line-height: 1.5; text-align: center; }
@@ -194,7 +162,7 @@
   .page-lp--bold .price__deco-flo { top: -24px; width: 60px; }
   .page-lp--bold .price__deco-ogi { width: 62px; }
 
-  /* ---- 06 Message：小さな丸写真＋冒頭だけ ---- */
+  /* ---- 06 Message：小さな丸写真、文は全部見せる ---- */
   .page-lp--bold .message__inner { padding-top: 6px; padding-bottom: 26px; }
   .page-lp--bold .message__card { padding: 18px 16px 18px; }
   .page-lp--bold .message__top { grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 12px; }
@@ -205,68 +173,21 @@
   .page-lp--bold .message__role { font-size: 12px; }
   .page-lp--bold .message__name { font-size: 15px; }
   .page-lp--bold .message__body { font-size: 15px; line-height: 1.75; gap: 12px; }
-  .page-lp--bold .message__body.is-clamped {
-    max-height: 172px;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
-    mask-image: linear-gradient(to bottom, #000 62%, transparent);
-  }
-  .bold-more {
-    display: block;
-    margin: 8px auto 0;
-    min-height: 44px;
-    padding: 0 28px;
-    border: 1.5px solid var(--color-olive);
-    border-radius: 999px;
-    background: #fff;
-    color: var(--color-olive);
-    font: 700 15px var(--font-sans);
-  }
-
-  /* ---- 07 Flow：6枚を横スワイプ ---- */
+  /* ---- 07 Flow：縦並び＋重なるスクロール（止まる位置は lp.js）。写真は低めの帯に ---- */
   .page-lp--bold .flow { padding-top: 14px; }
   .page-lp--bold .flow__inner { padding-bottom: 18px; }
   .page-lp--bold .flow__header { margin-bottom: 10px; }
   .page-lp--bold .flow__title { font-size: 24px; }
   .page-lp--bold .flow__lead { font-size: 15px; }
-  .bold-swipe { display: flex !important; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: var(--color-olive); }
-  .bold-swipe span { position: relative; flex: 1; height: 4px; border-radius: 4px; background: rgba(87, 115, 21, 0.18); overflow: hidden; }
-  .bold-swipe span::after { content: ""; position: absolute; left: var(--x, 0); width: var(--w, 20%); height: 100%; border-radius: 4px; background: var(--color-gold); }
-  .page-lp--bold .flow__list {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 12px;
-    margin-inline: -18px;
-    padding: 4px 18px 14px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 18px;
-    scrollbar-width: none;
-  }
-  .page-lp--bold .flow__list::-webkit-scrollbar { display: none; }
-  .page-lp--bold .flow-card {
-    position: relative;
-    top: auto;
-    flex: 0 0 min(74vw, 300px);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: stretch;
-    gap: 12px;
-    padding: 0 16px 16px;
-    overflow: hidden;
-    scroll-snap-align: start;
-    opacity: 1;
-    transform: none;
-  }
+  .page-lp--bold .flow__list { gap: 20px; }
+  .page-lp--bold .flow-card { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 0 18px 18px; overflow: hidden; }
   .page-lp--bold .flow-card::after { display: none; }
-  .page-lp--bold .flow-card__photo { order: -1; flex: none; width: auto; height: 122px; aspect-ratio: auto; margin: 0 -16px; border-radius: 0; }
+  .page-lp--bold .flow-card__photo { order: -1; flex: none; width: auto; height: 124px; aspect-ratio: auto; margin: 0 -18px; border-radius: 0; }
   .page-lp--bold .flow-card__photo img { width: 100%; height: 100%; object-fit: cover; }
   .page-lp--bold .flow-card__head { flex-direction: row; align-items: baseline; gap: 10px; margin-bottom: 8px; padding-bottom: 6px; }
   .page-lp--bold .flow-card__num { font-size: 24px; }
   .page-lp--bold .flow-card__title { font-size: 18px; }
-  .page-lp--bold .flow-card__text { font-size: 14px; line-height: 1.7; }
+  .page-lp--bold .flow-card__text { font-size: 15px; line-height: 1.7; }
   .page-lp--bold .flow-card__gold-deco { top: 100px; right: 0; width: 80px; z-index: 2; }
 
   .page-lp--bold .feature__title,
@@ -294,7 +215,6 @@
 }
 
 @media (max-width: 350px) {
-  .page-lp--bold .offer__closing-title { font-size: 17px; }
   .page-lp--bold .price-card__amount { font-size: 28px; }
   .page-lp--bold .price-card__guests { font-size: 12px; padding: 4px 9px; white-space: nowrap; }
   .page-lp--bold .price__cta-box .cta-micro { font-size: 13px; }
@@ -305,4 +225,12 @@
   .page-lp--bold .message__role,
   .page-lp--bold .message__name { white-space: nowrap; }
   .page-lp--bold .flow-card__title { font-size: 16px; }
+}
+
+@keyframes boldMarquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bold-marquee { overflow-x: auto; }
 }
