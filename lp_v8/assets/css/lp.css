@@ -652,12 +652,19 @@
     line-height: 1.4;
   }
 
+  /* Figma SP の市松（右上・左下で階段状） */
   .fv__vertical-ribbon::before,
   .fv__vertical-ribbon::after {
-    width: 24px;
-    height: 24px;
-    background-size: 16px 16px;
-    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    width: 29px;
+    height: 33px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 66' fill='%23f1d99f'%3E%3Cpath d='M0 0h22v18h-22zM44 0h14v18h-14zM22 18h22v24h-22zM44 42h14v24h-14z'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 1;
+  }
+
+  .fv__vertical-ribbon::after {
+    width: 31px;
+    height: 29.5px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 62 59' fill='%23f1d99f'%3E%3Cpath d='M0 0h16v21h-16zM16 21h22v24h-22zM0 45h16v14h-16zM38 45h24v14h-24z'/%3E%3C/svg%3E");
   }
 
   .fv__deco-gold {
@@ -693,9 +700,9 @@
     content: "";
     position: absolute;
     right: 0;
-    top: 155px;
-    width: 155px;
-    height: 360px;
+    top: 14px; /* Figma SP: 金箔は波と写真の右下に重なる位置から始まる */
+    width: min(46.4vw, 220px);
+    aspect-ratio: 334 / 800;
     background-image: url("../img/fv/deco_gold_sp.webp");
     background-size: contain;
     background-repeat: no-repeat;
@@ -752,6 +759,18 @@
 
   .fv__bottom-wave {
     display: none;
+  }
+
+  /* Figma SP: ボタン下〜左下の金箔 */
+  .fv__bottom::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(43vw, 200px);
+    aspect-ratio: 310 / 362;
+    background: url("../img/fv/bottom_deco_gold_sp.webp") left bottom / contain no-repeat;
+    pointer-events: none;
   }
 
   .fv__cta-inner {
