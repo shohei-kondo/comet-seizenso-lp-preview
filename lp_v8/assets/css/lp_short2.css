@@ -21,7 +21,7 @@
   .page-lp--bold .problem__marquee-item { width: 150px; height: 104px; border-radius: 12px; }
 
   /* ---- 03 Offer：文は全部残し、写真はアルバム風に重ねる ---- */
-  .page-lp--bold .offer__sky-zone { padding-top: 48px; padding-bottom: 16px; }
+  .page-lp--bold .offer__sky-zone { padding-top: calc(15.3vw + 8px); padding-bottom: 16px; }
   .page-lp--bold .offer__intro { gap: 12px; margin-bottom: 20px; }
   .page-lp--bold .offer__eyebrow { font-size: 16px; }
   .page-lp--bold .offer__title { font-size: 29px; }

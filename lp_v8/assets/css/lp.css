@@ -1356,7 +1356,7 @@
 @media (max-width: 767px) {
   .offer__sky-zone {
     background-image: url("../img/offer/bg_sp.webp");
-    padding-top: 68px;
+    padding-top: max(68px, calc(15.3vw + 10px)); /* 波（幅の15.3%）より下から文字を始める */
     padding-bottom: 40px;
   }
 
