@@ -130,3 +130,11 @@ Figma デザインの明朝体見出し・端正なゴシック体本文に合�
   - `index_1440.png`、`index_375.png`、`contact_1440.png`、`contact_375.png`、`contact_complete_1440.png`
   - Figma PNG との並列比較画像：`artifact/W19/compare/pc_band_01.png`〜`06.png`、`sp_band_01.png`〜`08.png`
   - 目視比較により検出した FV 縦書き帯の改行・青海波位置・Offer グラデーション境界・Feature 01 写真対応・代表写真トリミング・favicon 404 をすべて修正し、再撮影して一致を確認済み。
+- **W19b 追記（2026-12-23）**：`assets/css/lp.css` の PC 右下追従ボタン内千鳥（`.pc-floating-sim.is-visible .pc-floating-sim__bird`）に、デザイナー指定の浮遊モーション（`cta-chidori-breeze`：2.4秒往復＋8秒静止の10.4秒周期、`prefers-reduced-motion: reduce` で停止）を追加し、1440px で動作・静止・ホバー・クリック・reduced-motion・コンソールエラー0を確認済み（証跡：`artifact/W19b_screens/`）。
+- **W19c 追記（2026-12-24）**：デザイナー修正指示および要望を反映（証跡：`artifact/W19c_screens/`）。
+  - SP 追従バーの千鳥（`.sp-sticky-cta__bird`）に `cta-chidori-breeze` モーションを追加（バー本体固定・`prefers-reduced-motion: reduce` で停止）
+  - SP ドロワー先頭に「ホーム（`#top`）」を追加、`index.html` のシミュレーション遷移先 9 箇所をすべて `simulation_b.html` へ変更、CSS/JS のクエリを `?v=20261224` へ更新
+  - Google Fonts を Figma 指定（見出し：`Kaisei Tokumin`、本文：`Zen Kaku Gothic Antique`、料金数字：`Roboto`）へ変更（`common.css` に `--font-num` 追加）
+  - デザイナー PDF 4 点を修正：SP FV の写真高拡大＋深い金波と透明部処理、Offer 下部帯の高さ・角丸（`offer/bottom_pc.svg`/`sp.svg`）、Price 見出し色（`#FCF7E3`）・数字書体、Price→Message 境界の波（`message/wave_pc.svg`/`sp.svg` を `.message` 先頭へ移動）
+  - PC FV 登場モーションを追加（白画面→0.35s縦帯→1.05s見出し→1.45s写真→2.10s和柄/金箔→2.50s説明文→2.65s3連バッジ→3.05s下部帯/CTA→4.20sスライドショー開始、`prefers-reduced-motion: reduce` で即時全表示）
+  - SP 版（767px 以下）の Feature（01〜03）および Flow（01〜06）に `position: sticky` の重なり演出を追加（320/360/768/1280/1440px で横スクロール・リンク切れ・コンソールエラーすべて 0 件を確認）

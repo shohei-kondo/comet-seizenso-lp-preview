@@ -545,7 +545,7 @@
 }
 
 .sim-result__price {
-  font-family: var(--font-serif);
+  font-family: "Roboto", var(--font-serif);
   font-size: 40px;
   font-weight: 700;
   line-height: 1.3;
@@ -598,7 +598,7 @@
 }
 
 .sim-result__fee-value {
-  font-family: var(--font-serif);
+  font-family: "Roboto", var(--font-serif);
   font-size: 24px;
   font-weight: 700;
   color: var(--color-olive);
@@ -705,6 +705,11 @@
   font-size: 18px;
   font-weight: 600;
   color: var(--color-text);
+}
+
+.sim-breakdown__row > span:last-child,
+.sim-breakdown__items li span:last-child {
+  font-family: "Roboto", var(--font-sans);
 }
 
 .sim-breakdown__row--total {
@@ -1065,6 +1070,26 @@ body[data-sim-variant="b"] .sim-panel[data-select="multi"] .sim-choice[aria-pres
   background-repeat: no-repeat;
   background-position: center;
   background-size: 12px 12px;
+}
+
+/* Contact accordion: reuse result card */
+.page-contact .sim-summary__panel {
+  padding: 0 16px 16px;
+}
+
+.page-contact .sim-summary__card {
+  max-width: none;
+  margin: 0;
+  padding: 12px 0 4px;
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+@media (max-width: 767px) {
+  .page-contact .sim-summary__card {
+    padding-top: 8px;
+  }
 }
 
 /* --------------------------------------------------------------------------

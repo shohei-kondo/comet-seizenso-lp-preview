@@ -9,10 +9,13 @@
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------------------------------------------------------------
-     1. FV Slideshow (3 slides, slow crossfade + Ken Burns zoom)
+     1. FV Entrance Sequence (PC) & Slideshow (3 slides, crossfade + zoom)
      ------------------------------------------------------------------------ */
   var fvSlides = document.querySelectorAll('.fv__slide');
-  if (fvSlides.length > 1 && !prefersReduced) {
+  var isDesktopFv = window.matchMedia('(min-width: 768px)').matches;
+
+  function startFvSlideshow() {
+    if (fvSlides.length <= 1 || prefersReduced) return;
     var currentSlide = 0;
     setInterval(function () {
       var prevSlide = currentSlide;
@@ -22,6 +25,16 @@
       fvSlides[currentSlide].classList.remove('is-prev');
       fvSlides[currentSlide].classList.add('is-active');
     }, 6000);
+  }
+
+  if (fvSlides.length > 1 && !prefersReduced) {
+    // PC版は登場モーション完了後（4.2秒後）からスライドショー開始、SP版は即時開始
+    var slideshowDelay = isDesktopFv ? 4200 : 0;
+    if (slideshowDelay > 0) {
+      setTimeout(startFvSlideshow, slideshowDelay);
+    } else {
+      startFvSlideshow();
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -145,4 +158,37 @@
       panel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
     });
   });
+  /* ------------------------------------------------------------------------
+     SP stacking cards: pin each card only after its bottom has been readable.
+     Tall cards get a negative top, so the next card never hides unread text.
+     ------------------------------------------------------------------------ */
+  var stackMq = window.matchMedia('(max-width: 767px)');
+  var stackGroups = ['.feature-block', '.flow-card'].map(function (sel) {
+    return Array.prototype.slice.call(document.querySelectorAll(sel));
+  });
+
+  function layoutStack() {
+    if (!stackMq.matches) return;
+    var bar = document.querySelector('.sp-sticky-cta');
+    // clientHeight does not change while the mobile address bar collapses.
+    var readable = document.documentElement.clientHeight - (bar ? bar.offsetHeight + 10 : 0) - 34;
+    stackGroups.forEach(function (cards) {
+      var prevTop = 52;
+      cards.forEach(function (card) {
+        // Never sit more than 12px below the previous card, so its heading stays covered.
+        prevTop = Math.min(prevTop + 12, readable - card.offsetHeight);
+        card.style.setProperty('--stack-top', prevTop + 'px');
+      });
+    });
+  }
+
+  layoutStack();
+  window.addEventListener('resize', layoutStack);
+  window.addEventListener('load', layoutStack);
+  if ('ResizeObserver' in window) {
+    var stackObserver = new ResizeObserver(layoutStack);
+    stackGroups.forEach(function (cards) {
+      cards.forEach(function (card) { stackObserver.observe(card); });
+    });
+  }
 })();

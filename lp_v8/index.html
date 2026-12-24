@@ -9,9 +9,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23577315'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/common.css?v=20261222c">
-  <link rel="stylesheet" href="assets/css/lp.css?v=20261222c">
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@400;500;700;800&family=Zen+Kaku+Gothic+Antique:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/common.css?v=20261224">
+  <link rel="stylesheet" href="assets/css/lp.css?v=20261224">
 </head>
 <body class="page-lp" id="top">
 
@@ -29,7 +29,7 @@
         <a href="#faq">よくある質問</a>
       </nav>
       <div class="site-header__actions">
-        <a href="simulation.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
+        <a href="simulation_b.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
         <a href="contact.html" class="btn-cta btn-cta--contact">まずはプロに相談する</a>
       </div>
       <button type="button" class="menu-toggle" data-drawer-open aria-label="メニューを開く" aria-controls="sp-drawer" aria-expanded="false">
@@ -52,7 +52,7 @@
         <a href="#faq">よくある質問</a>
       </nav>
       <div class="site-header__actions">
-        <a href="simulation.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
+        <a href="simulation_b.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
         <a href="contact.html" class="btn-cta btn-cta--contact">まずはプロに相談する</a>
       </div>
     </div>
@@ -73,6 +73,14 @@
     </div>
     <div class="sp-drawer__body">
       <ul class="sp-drawer__list">
+        <li class="sp-drawer__item">
+          <a href="#top" class="sp-drawer__link">
+            <span>ホーム</span>
+            <span class="sp-drawer__arrow" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
         <li class="sp-drawer__item">
           <a href="#offer" class="sp-drawer__link">
             <span>生前式について</span>
@@ -109,7 +117,7 @@
       <div class="sp-drawer__ctas">
         <div class="sp-drawer__cta-block">
           <p class="cta-micro">＼  いくらでできるかチェック！ ／</p>
-          <a href="simulation.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
+          <a href="simulation_b.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
         </div>
         <div class="sp-drawer__cta-block">
           <p class="cta-micro">＼  具体的に決まっていない方はこちら ／</p>
@@ -120,7 +128,7 @@
   </div>
 
   <!-- PC Floating Round Simulation Badge -->
-  <a href="simulation.html" class="pc-floating-sim" aria-label="理想のプランをシミュレーション Start">
+  <a href="simulation_b.html" class="pc-floating-sim" aria-label="理想のプランをシミュレーション Start">
     <img src="assets/img/common/bird.svg" alt="" class="pc-floating-sim__bird" width="34" height="30" loading="lazy">
     <span class="pc-floating-sim__label">理想のプランを<br>シミュレーション</span>
     <span class="pc-floating-sim__start">Start → </span>
@@ -130,7 +138,7 @@
   <div class="sp-sticky-cta" role="region" aria-label="シミュレーションへの案内">
     <img src="assets/img/common/bird.svg" alt="" class="sp-sticky-cta__bird" width="44" height="38" loading="lazy">
     <p class="sp-sticky-cta__micro">＼  いくらでできるかチェック！ ／</p>
-    <a href="simulation.html" class="btn-cta btn-cta--sim sp-sticky-cta__btn">費用の目安をシミュレーションする</a>
+    <a href="simulation_b.html" class="btn-cta btn-cta--sim sp-sticky-cta__btn">費用の目安をシミュレーションする</a>
   </div>
 
   <main>
@@ -176,7 +184,7 @@
 
         <!-- Copy & 3 Badges -->
         <div class="fv__content">
-          <div class="fv__copy-wrap js-reveal-stagger is-inview">
+          <div class="fv__copy-wrap">
             <h1 class="fv__title">今度は<br>“あなたの”<br class="pc-only">未来を祝福しよう</h1>
             <p class="fv__lead">場所も演出も自由自在。オーダーメイドイベント<br class="pc-only">「生前式」であなたらしさを前面に出しつつ、これまでの人生と新たな思い出を彩る1日を</p>
             <ul class="fv__badges" aria-label="生前式の3つの特長">
@@ -202,10 +210,10 @@
       <div class="fv__bottom">
         <img src="assets/img/fv/bottom_wave_pc.webp" alt="" class="fv__bottom-wave" width="1440" height="225" loading="lazy" aria-hidden="true">
         <div class="fv__cta-inner">
-          <div class="cta-pair js-reveal-stagger is-inview">
+          <div class="cta-pair">
             <div class="cta-pair__item">
               <p class="cta-micro">＼  いくらでできるかチェック！ ／</p>
-              <a href="simulation.html" class="btn-cta btn-cta--sim btn-cta--lg">費用の目安をシミュレーションする</a>
+              <a href="simulation_b.html" class="btn-cta btn-cta--sim btn-cta--lg">費用の目安をシミュレーションする</a>
             </div>
             <div class="cta-pair__item">
               <p class="cta-micro">＼  具体的に決まっていない方はこちら ／</p>
@@ -349,6 +357,10 @@
           あなたらしい形で、<br>
           特別な一日を一緒に作りましょう。
         </p>
+        <picture class="offer__closing-bottom" aria-hidden="true">
+          <source media="(max-width: 767px)" srcset="assets/img/offer/bottom_sp.svg">
+          <img src="assets/img/offer/bottom_pc.svg" alt="" width="1440" height="52" loading="lazy">
+        </picture>
       </div>
     </section>
 
@@ -636,7 +648,7 @@
           <div class="cta-pair">
             <div class="cta-pair__item">
               <p class="cta-micro">＼  いくらでできるかチェック！ ／</p>
-              <a href="simulation.html" class="btn-cta btn-cta--sim btn-cta--lg">費用の目安をシミュレーションする</a>
+              <a href="simulation_b.html" class="btn-cta btn-cta--sim btn-cta--lg">費用の目安をシミュレーションする</a>
             </div>
             <div class="cta-pair__item">
               <p class="cta-micro">＼  具体的に決まっていない方はこちら ／</p>
@@ -645,17 +657,16 @@
           </div>
         </div>
       </div>
-
-      <picture aria-hidden="true">
-        <source media="(max-width: 767px)" srcset="assets/img/message/wave_sp.svg">
-        <img src="assets/img/message/wave_pc.svg" alt="" class="price__wave-bottom" width="1440" height="105" loading="lazy">
-      </picture>
     </section>
 
     <!-- ====================================================================
          06. Message Section (CEO)
          ==================================================================== -->
     <section class="message" id="message" aria-labelledby="message-heading">
+      <picture class="message__top-wave" aria-hidden="true">
+        <source media="(max-width: 767px)" srcset="assets/img/message/wave_sp.svg">
+        <img src="assets/img/message/wave_pc.svg" alt="" width="1440" height="209" loading="lazy">
+      </picture>
       <div class="message__inner">
         <div class="message__card js-reveal">
           <div class="message__top">
@@ -719,7 +730,7 @@
                 <h3 class="flow-card__title">料金シミュレーション</h3>
               </div>
               <p class="flow-card__text">どんな会場で何人呼ぶのか、またお食事や演出によって料金が大きく変わります。</p>
-              <p class="flow-card__text">仮の状態でも構いませんので、まずは<a href="simulation.html" class="flow-card__link">シミュレーション</a>をお試しください！</p>
+              <p class="flow-card__text">仮の状態でも構いませんので、まずは<a href="simulation_b.html" class="flow-card__link">シミュレーション</a>をお試しください！</p>
               <p class="flow-card__note">※シミュレーションの最後に面談についてご案内します。</p>
             </div>
             <div class="flow-card__photo">
@@ -1010,7 +1021,7 @@
         <div class="cta-pair">
           <div class="cta-pair__item">
             <p class="cta-micro">＼  いくらでできるかチェック！ ／</p>
-            <a href="simulation.html" class="btn-cta btn-cta--sim btn-cta--lg">費用の目安をシミュレーションする</a>
+            <a href="simulation_b.html" class="btn-cta btn-cta--sim btn-cta--lg">費用の目安をシミュレーションする</a>
           </div>
           <div class="cta-pair__item">
             <p class="cta-micro">＼  具体的に決まっていない方はこちら ／</p>
@@ -1072,7 +1083,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/common.js?v=20261222c" defer></script>
-  <script src="assets/js/lp.js?v=20261222c" defer></script>
+  <script src="assets/js/common.js?v=20261224" defer></script>
+  <script src="assets/js/lp.js?v=20261224" defer></script>
 </body>
 </html>

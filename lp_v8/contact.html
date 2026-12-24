@@ -9,8 +9,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23577315'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/common.css?v=20261222c">
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@400;500;700;800&family=Zen+Kaku+Gothic+Antique:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/common.css?v=20261224">
+  <link rel="stylesheet" href="assets/css/sim.css?v=20261224">
 </head>
 <body class="page-contact" id="top">
 
@@ -28,7 +29,7 @@
         <a href="index.html#faq">よくある質問</a>
       </nav>
       <div class="site-header__actions">
-        <a href="simulation.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
+        <a href="simulation_b.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
         <a href="contact.html" class="btn-cta btn-cta--contact">まずはプロに相談する</a>
       </div>
       <button type="button" class="menu-toggle" data-drawer-open aria-label="メニューを開く" aria-controls="sp-drawer" aria-expanded="false">
@@ -51,7 +52,7 @@
         <a href="index.html#faq">よくある質問</a>
       </nav>
       <div class="site-header__actions">
-        <a href="simulation.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
+        <a href="simulation_b.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
         <a href="contact.html" class="btn-cta btn-cta--contact">まずはプロに相談する</a>
       </div>
     </div>
@@ -72,6 +73,14 @@
     </div>
     <div class="sp-drawer__body">
       <ul class="sp-drawer__list">
+        <li class="sp-drawer__item">
+          <a href="index.html" class="sp-drawer__link">
+            <span>ホーム</span>
+            <span class="sp-drawer__arrow" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+        </li>
         <li class="sp-drawer__item">
           <a href="index.html#offer" class="sp-drawer__link">
             <span>生前式について</span>
@@ -108,7 +117,7 @@
       <div class="sp-drawer__ctas">
         <div class="sp-drawer__cta-block">
           <p class="cta-micro">＼  いくらでできるかチェック！ ／</p>
-          <a href="simulation.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
+          <a href="simulation_b.html" class="btn-cta btn-cta--sim">費用の目安をシミュレーションする</a>
         </div>
         <div class="sp-drawer__cta-block">
           <p class="cta-micro">＼  具体的に決まっていない方はこちら ／</p>
@@ -143,7 +152,90 @@
                 </svg>
               </button>
               <div class="sim-summary__panel" id="sim-summary-panel" hidden>
-                <div id="sim-summary-content"></div>
+                <div id="sim-summary-content" class="sim-summary__result">
+                  <div class="sim-result__card sim-summary__card">
+                    <h2 class="sim-result__title" id="result-title"></h2>
+                    <p class="sim-result__tagline" id="result-tagline"></p>
+                    <div class="sim-result__ornament" aria-hidden="true"></div>
+
+                    <div class="sim-result__price-row">
+                      <figure class="sim-result__hero">
+                        <img id="result-hero" src="assets/img/offer/card_photo.webp" alt="" width="640" height="480">
+                      </figure>
+                      <div class="sim-result__price-block">
+                        <p class="sim-result__price-label">参考価格</p>
+                        <p class="sim-result__price" id="result-price"></p>
+                        <p class="sim-result__plan" id="result-plan"></p>
+                        <p class="sim-result__people-note" id="result-people-note" hidden></p>
+                        <div class="sim-result__fee-grid">
+                          <div class="sim-result__fee-box">
+                            <p class="sim-result__fee-label">会費の目安</p>
+                            <p class="sim-result__fee-value" id="result-fee"></p>
+                          </div>
+                          <div class="sim-result__fee-box">
+                            <p class="sim-result__fee-label">実質負担</p>
+                            <p class="sim-result__fee-value" id="result-net"></p>
+                          </div>
+                        </div>
+                        <p class="sim-result__fee-note">※会費を1万円とした<br class="sp-only">場合</p>
+                      </div>
+                    </div>
+
+                    <p class="sim-result__fee-help">
+                      <img src="assets/img/price/check.svg" alt="" width="22" height="22">
+                      <span>参加者の皆さまから会費をいただく形にすると、ご本人の負担を抑えられます</span>
+                    </p>
+                    <p class="sim-result__disclaimer">※実際の人数・会場・お食事・演出によって変動します。またご希望の演出によっては別途お見積りが必要です。</p>
+
+                    <div class="sim-breakdown" id="sim-breakdown">
+                      <button type="button" class="sim-breakdown__trigger" id="breakdown-trigger" aria-expanded="false" aria-controls="breakdown-panel">
+                        <span>費用の内訳を確認する</span>
+                        <span class="sim-breakdown__chevron" aria-hidden="true">
+                          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                      </button>
+                      <div class="sim-breakdown__panel" id="breakdown-panel">
+                        <div class="sim-breakdown__row sim-breakdown__row--total">
+                          <span>費用目安</span>
+                          <span id="bd-total"></span>
+                        </div>
+                        <div class="sim-breakdown__base">
+                          <div class="sim-breakdown__row">
+                            <span>基本料金</span>
+                            <span id="bd-base"></span>
+                          </div>
+                          <p class="sim-breakdown__unit" id="bd-unit"></p>
+                          <div class="sim-breakdown__opt">
+                            <div class="sim-breakdown__row">
+                              <span>オプション総額</span>
+                              <span id="bd-opt-total"></span>
+                            </div>
+                            <ul class="sim-breakdown__items" id="bd-items"></ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="sim-proposal">
+                      <p class="sim-proposal__badge">ご提案内容</p>
+                      <div class="sim-venue">
+                        <div class="sim-venue__copy">
+                          <p class="sim-venue__label">おすすめ会場</p>
+                          <p class="sim-venue__name" id="result-venue"></p>
+                        </div>
+                        <figure class="sim-venue__photo">
+                          <img id="result-venue-photo" src="assets/img/feature/photo1_3.webp" alt="" width="640" height="400">
+                        </figure>
+                      </div>
+                      <div class="sim-program">
+                        <p class="sim-program__label">プログラム例</p>
+                        <ol class="sim-program__list" id="result-program"></ol>
+                        <p class="sim-program__consult" id="result-program-consult" hidden>※プログラムは面談でご一緒に考えます</p>
+                        <p class="sim-program__note">※プログラムは一例です</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -324,7 +416,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/common.js?v=20261222c" defer></script>
+  <script src="assets/js/common.js?v=20261224" defer></script>
+  <script src="assets/js/sim.js?v=20261224" defer></script>
   <script>
     (function () {
       'use strict';
@@ -335,37 +428,13 @@
       var simWrap = document.getElementById('sim-summary');
       var simTrigger = document.getElementById('sim-summary-trigger');
       var simPanel = document.getElementById('sim-summary-panel');
-      var simContent = document.getElementById('sim-summary-content');
 
+      var raw = '';
       try {
-        var raw = sessionStorage.getItem('comet_sim_result');
-        if (raw && raw.trim() && simWrap && simContent) {
-          simWrap.hidden = false;
-          try {
-            var parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              var dl = document.createElement('dl');
-              Object.keys(parsed).forEach(function (k) {
-                var dt = document.createElement('dt');
-                dt.style.fontWeight = '700';
-                dt.style.marginTop = '8px';
-                dt.textContent = k;
-                var dd = document.createElement('dd');
-                dd.style.margin = '2px 0 0 0';
-                dd.textContent = Array.isArray(parsed[k]) ? parsed[k].join(' / ') : String(parsed[k]);
-                dl.appendChild(dt);
-                dl.appendChild(dd);
-              });
-              simContent.appendChild(dl);
-            } else {
-              simContent.textContent = String(raw);
-            }
-          } catch (e) {
-            simContent.textContent = raw;
-          }
-        }
+        raw = sessionStorage.getItem('comet_sim_result') || '';
+        if (raw && raw.trim() && simWrap) simWrap.hidden = false;
       } catch (e) {
-        // sessionStorage unavailable
+        raw = '';
       }
 
       if (simTrigger && simPanel) {
@@ -501,7 +570,11 @@
       // Serialize the same snapshot that is displayed above, including nested results.
       simField.value = typeof raw === 'string' && raw.trim() ? raw : '';
       if (simField.value) {
-        try { simField.value = textValue(JSON.parse(simField.value)); } catch (e) { /* plain text */ }
+        try {
+          var stored = JSON.parse(simField.value);
+          var flat = stored && stored.contact && typeof stored.contact === 'object' ? stored.contact : stored;
+          simField.value = textValue(flat);
+        } catch (e) { /* plain text */ }
       }
 
       function clearErrors() {

@@ -10,8 +10,9 @@ W20：Figma デザイン＋リーダー決定の仮ロジック（2026-12-22）�
 
 ```text
 output/lp_v8/
-  simulation.html               … A 版（Figma 見た目）
-  simulation_b.html             … B 版（ラジオ／チェックの見た目差）
+  simulation.html               … A 版（残置。リンク先からは外す）
+  simulation_b.html             … 正式シミュレーション（旧 B 版）
+  contact.html                  … お問い合わせ（W20c で結果カード化）
   README_simulation.md          … 本ファイル（README.md は未編集）
   assets/css/sim.css
   assets/js/sim.js              … A/B 共通
@@ -24,7 +25,8 @@ output/lp_v8/
     illust_q4.webp              … フォトブックと花（Q4）
 ```
 
-`index.html` / `contact.html` / `common.css` / `common.js` / `lp.css` / `lp.js` / `api/` は未変更。
+W20c 以降の担当：`simulation.html` / `simulation_b.html` / `contact.html` / `sim.css` / `sim.js` / 本ファイル。
+`index.html` / `common.css` / `common.js` / `lp.css` / `lp.js` / `api/` は未変更。
 
 ---
 
@@ -67,7 +69,7 @@ W20 指令書の表を `assets/js/sim.js` の `compute()` に実装。参考価�
 
 | シナリオ | 入力 | 参考価格 | 会費 | 実質 |
 |---|---|---|---|---|
-| A | 20名以下／自宅／ヘアメイク／懐かしい話 | 約25万〜 | 約20万〜 | 約5万〜 |
+| A | 20名以下／自宅／プロのヘアアレンジ・メイク／懐かしい話 | 約25万〜 | 約20万〜 | 約5万〜 |
 | B | 21～50名／会場は一緒に／楽器＋プロ／好きなこと | 約95万〜 | 約50万〜 | 約45万〜（会場：ステージ・音響設備のある貸切会場） |
 | C | 51～100名／ホテル／映像＋撮影＋生花／感謝 | 約210万〜 | 約100万〜 | 約110万〜（生花は別途） |
 | D | 人数は一緒に／行きつけ／やりたいことは一緒に／相談しながら | 約50万〜 | 約50万〜 | 会費の範囲で収まる目安（人数注記あり） |
@@ -179,6 +181,50 @@ W20 指令書の表を `assets/js/sim.js` の `compute()` に実装。参考価�
 ### 7.4 確認証跡
 
 `artifact/W20b_screens/`（PC 1440 / SP 360、A・B とも Q1〜Q4 と結果）。自動進行の操作ログは同フォルダの `verify-report.json`。
+
+---
+
+## 8. W20c 改修（2026-12-22）
+
+### 8.1 文言
+
+- 人数「一緒に決めていきたい」の注記：`※人数が未確定のため、50名前後を想定して計算しています`（結果画面・contact の「人数」欄・メール）
+- 会費の一文：`ご本人の負担を抑えられます`（「ご」を削除）
+- 選択肢：`プロのヘアアレンジ・メイク`（内訳・引き継ぎ・メールも同じ。金額は約5万のまま）
+
+selfCheck D は注記の有無のみ判定のため、文言変更後も OK。
+
+### 8.2 B 版を正式ページに
+
+- contact.html / simulation_b.html のシミュレーション CTA は `simulation_b.html`
+- B の title から「（選択タイプB）」を削除
+- `simulation.html`（A 版）はファイルとして残す。A 内のリンクは自身のまま
+- `sim.css` / `sim.js` のキャッシュは `?v=20261224`
+
+### 8.3 自動進行
+
+- `AUTO_MS_SINGLE = 500`（1つ選ぶ）
+- `AUTO_MS_MULTI = 3000`（複数。確認中のため 3 秒のまま）
+- 1つ選ぶ質問では「次へ」の塗りつぶしを出さない（0.5秒では見えない。選択色が付いてから進む）
+- 複数だけ従来どおり 3 秒の塗りつぶし
+
+### 8.4 contact の結果表示
+
+`comet_sim_result` を `{ v:2, answers:{q1,q2,q3,q3Other,q4}, contact:{日本語キー} }` で保存。メール本文はこれまでどおり `contact` の平たい日本語キー。
+
+contact.html は `sim.css` + `sim.js` を読み、アコーディオン内に結果カード（タイトル・ひとこと・写真・価格・会費・実質負担・内訳・会場・プログラム）を描く。相談／再シミュレーションボタンは出さない。
+
+回答（q1〜q4）が無い古い保存：日本語ラベルからキーを復元して描画。復元できないときはタイトル・金額・会場だけ埋める。
+
+### 8.5 フォント・ドロワー
+
+3ページの Google Fonts を Kaisei Tokumin / Zen Kaku Gothic Antique / Roboto に差し替え。金額要素（約○万〜）は要素ごと Roboto（「約」「万〜」も含む）。「会費の範囲で収まる目安」は本文書体のまま。
+
+SP ドロワー先頭に「ホーム」→ `index.html`。
+
+contact 用に `sim.css` を読み込んだ（結果カード流用のため。common.css は未編集）。
+
+証跡：`artifact/W20c_screens/`（`B-Q1` / `B-result` / `B-result-note` / `B-drawer-360` / `contact-result` / `contact-result-breakdown`）
 
 ---
 

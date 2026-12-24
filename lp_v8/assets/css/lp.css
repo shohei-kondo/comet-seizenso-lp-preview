@@ -46,9 +46,154 @@
 }
 
 .pc-floating-sim__bird {
+  display: block;
   width: 34px;
   height: auto;
   margin-bottom: 6px;
+  transform-origin: 48% 51%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 追従ボタンの千鳥モーション（2.4秒動作＋8秒静止＝10.4秒周期、表示中のみ再生） */
+@media (prefers-reduced-motion: no-preference) {
+  .pc-floating-sim.is-visible .pc-floating-sim__bird,
+  .sp-sticky-cta__bird {
+    animation: cta-chidori-breeze 10.4s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-floating-sim.is-visible .pc-floating-sim__bird,
+  .sp-sticky-cta__bird {
+    animation: none;
+    transform: none;
+  }
+}
+
+@keyframes cta-chidori-breeze {
+  0% { transform: translate(0px, 0px) rotate(0deg); }
+  0.192308% { transform: translate(-0.007105px, -0.006459px) rotate(0.006136deg); }
+  0.384615% { transform: translate(-0.028416px, -0.025833px) rotate(0.024541deg); }
+  0.576923% { transform: translate(-0.063917px, -0.058107px) rotate(0.055201deg); }
+  0.769231% { transform: translate(-0.113583px, -0.103259px) rotate(0.098094deg); }
+  0.961538% { transform: translate(-0.177375px, -0.161256px) rotate(0.153185deg); }
+  1.153846% { transform: translate(-0.255242px, -0.232055px) rotate(0.220429deg); }
+  1.346154% { transform: translate(-0.347114px, -0.315601px) rotate(0.299763deg); }
+  1.538462% { transform: translate(-0.452905px, -0.411827px) rotate(0.391106deg); }
+  1.730769% { transform: translate(-0.572504px, -0.520651px) rotate(0.494357deg); }
+  1.923077% { transform: translate(-0.705776px, -0.641976px) rotate(0.609387deg); }
+  2.115385% { transform: translate(-0.852554px, -0.775689px) rotate(0.736039deg); }
+  2.307692% { transform: translate(-1.01264px, -0.921654px) rotate(0.87412deg); }
+  2.5% { transform: translate(-1.185794px, -1.07972px) rotate(1.023398deg); }
+  2.692308% { transform: translate(-1.371736px, -1.249709px) rotate(1.1836deg); }
+  2.884615% { transform: translate(-1.570134px, -1.43142px) rotate(1.354399deg); }
+  3.076923% { transform: translate(-1.780606px, -1.624625px) rotate(1.535417deg); }
+  3.269231% { transform: translate(-2.002712px, -1.829067px) rotate(1.726215deg); }
+  3.461538% { transform: translate(-2.23595px, -2.044457px) rotate(1.926292deg); }
+  3.653846% { transform: translate(-2.47975px, -2.270474px) rotate(2.135078deg); }
+  3.846154% { transform: translate(-2.733473px, -2.506762px) rotate(2.351928deg); }
+  4.038462% { transform: translate(-2.996407px, -2.75293px) rotate(2.576125deg); }
+  4.230769% { transform: translate(-3.26776px, -3.008544px) rotate(2.80687deg); }
+  4.423077% { transform: translate(-3.546667px, -3.273135px) rotate(3.043285deg); }
+  4.615385% { transform: translate(-3.832177px, -3.54619px) rotate(3.284411deg); }
+  4.807692% { transform: translate(-4.123264px, -3.827154px) rotate(3.529205deg); }
+  5% { transform: translate(-4.418818px, -4.115431px) rotate(3.776545deg); }
+  5.192308% { transform: translate(-4.717656px, -4.410379px) rotate(4.025232deg); }
+  5.384615% { transform: translate(-5.018518px, -4.711314px) rotate(4.273991deg); }
+  5.576923% { transform: translate(-5.320073px, -5.017507px) rotate(4.521481deg); }
+  5.769231% { transform: translate(-5.620929px, -5.32819px) rotate(4.766297deg); }
+  5.961538% { transform: translate(-5.919635px, -5.642549px) rotate(5.006982deg); }
+  6.153846% { transform: translate(-6.214691px, -5.959733px) rotate(5.242036deg); }
+  6.346154% { transform: translate(-6.504561px, -6.278851px) rotate(5.469924deg); }
+  6.538462% { transform: translate(-6.787679px, -6.598977px) rotate(5.689095deg); }
+  6.730769% { transform: translate(-7.062466px, -6.919151px) rotate(5.897993deg); }
+  6.923077% { transform: translate(-7.327339px, -7.238383px) rotate(6.09507deg); }
+  7.115385% { transform: translate(-7.580731px, -7.555659px) rotate(6.278807deg); }
+  7.307692% { transform: translate(-7.821102px, -7.86994px) rotate(6.447727deg); }
+  7.5% { transform: translate(-8.046955px, -8.18017px) rotate(6.600414deg); }
+  7.692308% { transform: translate(-8.256854px, -8.485281px) rotate(6.735534deg); }
+  7.884615% { transform: translate(-8.449441px, -8.784198px) rotate(6.851847deg); }
+  8.076923% { transform: translate(-8.623448px, -9.075842px) rotate(6.948231deg); }
+  8.269231% { transform: translate(-8.777717px, -9.359138px) rotate(7.023691deg); }
+  8.461538% { transform: translate(-8.911211px, -9.633023px) rotate(7.077385deg); }
+  8.653846% { transform: translate(-9.023034px, -9.896448px) rotate(7.10863deg); }
+  8.846154% { transform: translate(-9.112434px, -10.148386px) rotate(7.116917deg); }
+  9.038462% { transform: translate(-9.178824px, -10.387839px) rotate(7.101925deg); }
+  9.230769% { transform: translate(-9.221783px, -10.613845px) rotate(7.063526deg); }
+  9.423077% { transform: translate(-9.241069px, -10.825483px) rotate(7.001794deg); }
+  9.615385% { transform: translate(-9.23662px, -11.021877px) rotate(6.917005deg); }
+  9.807692% { transform: translate(-9.208558px, -11.202208px) rotate(6.809642deg); }
+  10% { transform: translate(-9.157189px, -11.365714px) rotate(6.680386deg); }
+  10.192308% { transform: translate(-9.082997px, -11.511697px) rotate(6.530119deg); }
+  10.384615% { transform: translate(-8.986647px, -11.63953px) rotate(6.359909deg); }
+  10.576923% { transform: translate(-8.868967px, -11.748658px) rotate(6.171001deg); }
+  10.769231% { transform: translate(-8.730945px, -11.838607px) rotate(5.964803deg); }
+  10.961538% { transform: translate(-8.573717px, -11.908982px) rotate(5.74287deg); }
+  11.153846% { transform: translate(-8.398546px, -11.959473px) rotate(5.506885deg); }
+  11.346154% { transform: translate(-8.206814px, -11.989857px) rotate(5.258637deg); }
+  11.538462% { transform: translate(-8px, -12px) rotate(5deg); }
+  11.730769% { transform: translate(-7.779662px, -11.989857px) rotate(4.732911deg); }
+  11.923077% { transform: translate(-7.547418px, -11.959473px) rotate(4.459343deg); }
+  12.115385% { transform: translate(-7.304926px, -11.908982px) rotate(4.181282deg); }
+  12.307692% { transform: translate(-7.053864px, -11.838607px) rotate(3.900703deg); }
+  12.5% { transform: translate(-6.795911px, -11.748658px) rotate(3.619548deg); }
+  12.692308% { transform: translate(-6.532726px, -11.63953px) rotate(3.339699deg); }
+  12.884615% { transform: translate(-6.265932px, -11.511697px) rotate(3.062962deg); }
+  13.076923% { transform: translate(-5.997097px, -11.365714px) rotate(2.791042deg); }
+  13.269231% { transform: translate(-5.727719px, -11.202208px) rotate(2.525532deg); }
+  13.461538% { transform: translate(-5.459216px, -11.021877px) rotate(2.267892deg); }
+  13.653846% { transform: translate(-5.192908px, -10.825483px) rotate(2.019442deg); }
+  13.846154% { transform: translate(-4.930011px, -10.613845px) rotate(1.781345deg); }
+  14.038462% { transform: translate(-4.671629px, -10.387839px) rotate(1.554608deg); }
+  14.230769% { transform: translate(-4.418747px, -10.148386px) rotate(1.340071deg); }
+  14.423077% { transform: translate(-4.17223px, -9.896448px) rotate(1.13841deg); }
+  14.615385% { transform: translate(-3.93282px, -9.633023px) rotate(0.950134deg); }
+  14.807692% { transform: translate(-3.701135px, -9.359138px) rotate(0.775591deg); }
+  15% { transform: translate(-3.477674px, -9.075842px) rotate(0.614971deg); }
+  15.192308% { transform: translate(-3.262823px, -8.784198px) rotate(0.468318deg); }
+  15.384615% { transform: translate(-3.056854px, -8.485281px) rotate(0.335534deg); }
+  15.576923% { transform: translate(-2.859939px, -8.18017px) rotate(0.216394deg); }
+  15.769231% { transform: translate(-2.672151px, -7.86994px) rotate(0.110557deg); }
+  15.961538% { transform: translate(-2.493481px, -7.555659px) rotate(0.017576deg); }
+  16.153846% { transform: translate(-2.323839px, -7.238383px) rotate(-0.063084deg); }
+  16.346154% { transform: translate(-2.163069px, -6.919151px) rotate(-0.132034deg); }
+  16.538462% { transform: translate(-2.010957px, -6.598977px) rotate(-0.189948deg); }
+  16.730769% { transform: translate(-1.867241px, -6.278851px) rotate(-0.237548deg); }
+  16.923077% { transform: translate(-1.73162px, -5.959733px) rotate(-0.275591deg); }
+  17.115385% { transform: translate(-1.603764px, -5.642549px) rotate(-0.304858deg); }
+  17.307692% { transform: translate(-1.483324px, -5.32819px) rotate(-0.326139deg); }
+  17.5% { transform: translate(-1.369937px, -5.017507px) rotate(-0.340225deg); }
+  17.692308% { transform: translate(-1.263234px, -4.711314px) rotate(-0.347897deg); }
+  17.884615% { transform: translate(-1.162849px, -4.410379px) rotate(-0.349916deg); }
+  18.076923% { transform: translate(-1.068423px, -4.115431px) rotate(-0.347019deg); }
+  18.269231% { transform: translate(-0.979609px, -3.827154px) rotate(-0.339909deg); }
+  18.461538% { transform: translate(-0.896076px, -3.54619px) rotate(-0.329253deg); }
+  18.653846% { transform: translate(-0.817513px, -3.273135px) rotate(-0.315673deg); }
+  18.846154% { transform: translate(-0.743632px, -3.008544px) rotate(-0.29975deg); }
+  19.038462% { transform: translate(-0.674166px, -2.75293px) rotate(-0.282017deg); }
+  19.230769% { transform: translate(-0.608877px, -2.506762px) rotate(-0.26296deg); }
+  19.423077% { transform: translate(-0.547549px, -2.270474px) rotate(-0.243016deg); }
+  19.615385% { transform: translate(-0.489992px, -2.044457px) rotate(-0.222579deg); }
+  19.807692% { transform: translate(-0.436043px, -1.829067px) rotate(-0.201993deg); }
+  20% { transform: translate(-0.385561px, -1.624625px) rotate(-0.181562deg); }
+  20.192308% { transform: translate(-0.338427px, -1.43142px) rotate(-0.161548deg); }
+  20.384615% { transform: translate(-0.294544px, -1.249709px) rotate(-0.142175deg); }
+  20.576923% { transform: translate(-0.253832px, -1.07972px) rotate(-0.123632deg); }
+  20.769231% { transform: translate(-0.216232px, -0.921654px) rotate(-0.106074deg); }
+  20.961538% { transform: translate(-0.181697px, -0.775689px) rotate(-0.089632deg); }
+  21.153846% { transform: translate(-0.150193px, -0.641976px) rotate(-0.074407deg); }
+  21.346154% { transform: translate(-0.121698px, -0.520651px) rotate(-0.060481deg); }
+  21.538462% { transform: translate(-0.096198px, -0.411827px) rotate(-0.047917deg); }
+  21.730769% { transform: translate(-0.073688px, -0.315601px) rotate(-0.036762deg); }
+  21.923077% { transform: translate(-0.054165px, -0.232055px) rotate(-0.02705deg); }
+  22.115385% { transform: translate(-0.037633px, -0.161256px) rotate(-0.018805deg); }
+  22.307692% { transform: translate(-0.024095px, -0.103259px) rotate(-0.012045deg); }
+  22.5% { transform: translate(-0.013559px, -0.058107px) rotate(-0.006779deg); }
+  22.692308% { transform: translate(-0.006028px, -0.025833px) rotate(-0.003014deg); }
+  22.884615% { transform: translate(-0.001507px, -0.006459px) rotate(-0.000754deg); }
+  23.076923% { transform: translate(0px, 0px) rotate(0deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
 }
 
 .pc-floating-sim__label {
@@ -100,6 +245,8 @@
     width: 44px;
     height: auto;
     pointer-events: none;
+    transform-origin: 48% 51%;
+    will-change: transform;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
   }
 
@@ -127,16 +274,17 @@
 .fv {
   position: relative;
   overflow: hidden;
-  background-color: var(--color-washi);
+  background-color: var(--color-white);
 }
 
 .fv__stage {
   position: relative;
   min-height: 820px;
   overflow: hidden;
+  background-color: var(--color-white);
 }
 
-/* Photo Slider (hachi-to-waltz initial fade + fucura slow zoom & crossfade) */
+/* Photo Slider (fucura slow zoom & crossfade) */
 .fv__slider {
   position: absolute;
   inset: 0;
@@ -179,9 +327,79 @@
   transform: scale(1.07);
 }
 
-/* Initial soft appear */
-.js-ready .fv__slider {
-  animation: fvPhotoFadeIn 1.4s var(--ease-out) both;
+/* PC FV Staged Entrance Motion (参考GIF準拠・写真出現の待ち時間を0.4sに短縮)
+   0.00s: 白画面＋ヘッダー
+   0.35s: 右の縦帯「夫婦の門出を祝って数十年。」（上から展開）
+   1.05s: メインコピー「今度は“あなたの”未来を祝福しよう」
+   1.45s: FV写真＋白オーバーレイ（メインコピーの0.4s後）
+   2.10s: 左上和柄＋金箔
+   2.50s: 説明文、2.65s: 3連バッジ
+   3.05s: 下の金色波帯＋和紙＋CTA
+   4.20s〜: 写真スライドショー開始（lp.js） */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .js-ready .fv__vertical-ribbon {
+    animation: fvRibbonReveal 0.75s var(--ease-out) 0.35s both;
+  }
+
+  .js-ready .fv__title {
+    animation: fvSoftFadeUp 0.7s var(--ease-out) 1.05s both;
+  }
+
+  .js-ready .fv__slider {
+    animation: fvPhotoFadeIn 0.95s var(--ease-out) 1.45s both;
+  }
+
+  .js-ready .fv__overlay-pc {
+    animation: fvPureFade 0.95s var(--ease-out) 1.45s both;
+  }
+
+  .js-ready .fv__wave-top,
+  .js-ready .fv__deco-gold {
+    animation: fvPureFade 0.7s var(--ease-out) 2.1s both;
+  }
+
+  .js-ready .fv__lead {
+    animation: fvSoftFadeUp 0.7s var(--ease-out) 2.5s both;
+  }
+
+  .js-ready .fv__badges {
+    animation: fvSoftFadeUp 0.75s var(--ease-out) 2.65s both;
+  }
+
+  .js-ready .fv__bottom {
+    animation: fvSoftFadeUp 0.8s var(--ease-out) 3.05s both;
+  }
+}
+
+@keyframes fvRibbonReveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes fvSoftFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fvPureFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fvPhotoFadeIn {
@@ -396,15 +614,20 @@
 }
 
 @media (max-width: 767px) {
+  .fv {
+    background-color: var(--color-washi);
+  }
+
   .fv__stage {
     min-height: 0;
     display: flex;
     flex-direction: column;
+    background-color: var(--color-washi);
   }
 
   .fv__slider {
     position: relative;
-    height: 410px;
+    height: 440px;
     width: 100%;
   }
 
@@ -442,23 +665,26 @@
   }
 
   .fv__content {
-    margin-top: -46px;
-    padding: 58px 16px 24px;
-    background-image: url("../img/fv/bottom_bg_sp.webp");
-    background-size: cover;
-    background-position: center top;
+    margin-top: -116px;
+    padding: 78px 16px 26px;
+    /* 上部は本来の比率(720x600=幅の83.33%)で深い金波を描画。右上透明部の裏に写真が見えるよう和紙は::beforeで82vw以降のみ敷く */
+    background-color: transparent;
+    background-image: url("../img/fv/bottom_wave_sp.webp");
+    background-position: top center;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
   }
 
   .fv__content::before {
     content: "";
     position: absolute;
-    top: -18px;
+    top: 82vw;
     left: 0;
     right: 0;
-    height: 120px;
-    background-image: url("../img/fv/bottom_wave_sp.webp");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
+    bottom: 0;
+    background-image: url("../img/fv/bottom_bg_sp.webp");
+    background-size: 100% auto;
+    background-repeat: repeat-y;
     pointer-events: none;
     z-index: 0;
   }
@@ -467,7 +693,7 @@
     content: "";
     position: absolute;
     right: 0;
-    top: 120px;
+    top: 155px;
     width: 155px;
     height: 360px;
     background-image: url("../img/fv/deco_gold_sp.webp");
@@ -475,7 +701,7 @@
     background-repeat: no-repeat;
     background-position: right top;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
   }
 
   .fv__copy-wrap {
@@ -1071,18 +1297,41 @@
   margin-top: -80px;
   z-index: 3;
   background-image: url("../img/offer/bg_bottom_pc.webp");
-  background-size: 100% 100%;
+  background-size: 100% auto;
+  background-position: top center;
   background-repeat: no-repeat;
-  padding: 150px 24px 140px;
+  min-height: min(41.3vw, 595px);
+  padding: 150px 24px 180px;
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .offer__closing-title {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-serif);
   font-size: clamp(24px, 3.33vw, 48px);
   font-weight: 700;
   line-height: 1.5;
   color: var(--color-olive);
+}
+
+.offer__closing-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.offer__closing-bottom img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 @media (max-width: 767px) {
@@ -1195,7 +1444,10 @@
   .offer__closing {
     margin-top: -36px;
     background-image: url("../img/offer/bg_bottom_sp.webp");
-    padding: 76px 18px 72px;
+    background-size: 100% auto;
+    background-position: top center;
+    min-height: 80.5vw;
+    padding: 72px 18px 98px;
   }
 
   .offer__closing-title {
@@ -1211,7 +1463,8 @@
 .feature {
   position: relative;
   background-color: var(--color-cream);
-  padding-top: 72px;
+  padding-top: 40px;
+  overflow-x: clip;
 }
 
 .feature__inner {
@@ -1611,7 +1864,7 @@
 
 @media (max-width: 767px) {
   .feature {
-    padding-top: 44px;
+    padding-top: 24px;
   }
 
   .feature__inner {
@@ -1620,7 +1873,7 @@
 
   .feature__header {
     text-align: left;
-    margin-bottom: 36px;
+    margin-bottom: 28px;
   }
 
   .feature__eyebrow {
@@ -1632,8 +1885,43 @@
     line-height: 1.38;
   }
 
+  /* SP sticky stacking cards (01 -> 02 -> 03) */
   .feature-block {
-    margin-bottom: 56px;
+    position: sticky;
+    /* 値は lp.js が各カードの高さから計算（背の高いカードは最後まで読めてから止まる）。JS なしでは重ならない */
+    top: var(--stack-top, -9999px);
+    z-index: 1;
+    background-color: var(--color-cream);
+    border-radius: 20px 20px 0 0;
+    padding: 20px 12px 32px;
+    margin-inline: -12px;
+    margin-bottom: 36px;
+    box-shadow: 0 -8px 20px rgba(87, 115, 21, 0.1);
+  }
+
+  .feature-block:nth-of-type(1) {
+    z-index: 1;
+  }
+
+  .feature-block:nth-of-type(2) {
+    z-index: 2;
+  }
+
+  .feature-block:nth-of-type(3) {
+    z-index: 3;
+    margin-bottom: 16px;
+  }
+
+  .feature-block__deco-pine {
+    top: 8px;
+    right: 0;
+    width: 140px;
+  }
+
+  .feature-block__deco-plum {
+    top: 8px;
+    left: 0;
+    width: 132px;
   }
 
   .feature-split__eyebrow {
@@ -1685,8 +1973,8 @@
 .price {
   position: relative;
   background-color: var(--color-olive);
-  color: var(--color-white);
-  padding: 56px 0 0;
+  color: var(--color-cream);
+  padding: 56px 0 16px;
   overflow: hidden;
 }
 
@@ -1736,7 +2024,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--color-white);
+  background-color: var(--color-cream);
 }
 
 .price__title {
@@ -1744,6 +2032,7 @@
   font-size: clamp(32px, 3.33vw, 48px);
   font-weight: 700;
   line-height: 1.3;
+  color: var(--color-cream);
   margin-bottom: 18px;
 }
 
@@ -1815,7 +2104,7 @@
 }
 
 .price-card__amount {
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: 40px;
   font-weight: 700;
   color: var(--color-olive);
@@ -1884,7 +2173,7 @@
   border: 1.5px solid rgba(255, 255, 255, 0.85);
   border-radius: 16px;
   padding: 36px 40px 40px;
-  margin-bottom: 64px;
+  margin-bottom: 36px;
 }
 
 .price__deco-flo {
@@ -1901,14 +2190,6 @@
   left: -34px;
   width: 114px;
   pointer-events: none;
-}
-
-.price__wave-bottom {
-  width: 100%;
-  display: block;
-  margin-bottom: -1px;
-  position: relative;
-  z-index: 2;
 }
 
 @media (max-width: 860px) {
@@ -1985,13 +2266,28 @@
   background-image: url("../img/message/bg_pc.webp");
   background-size: cover;
   background-position: center bottom;
-  padding: 56px 0 0;
+  padding: 0;
+}
+
+.message__top-wave {
+  display: block;
+  width: 100%;
+  margin-top: -1px;
+  position: relative;
+  z-index: 2;
+}
+
+.message__top-wave img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .message__inner {
   max-width: 1000px;
   margin-inline: auto;
   padding-inline: 24px;
+  padding-top: 24px;
   padding-bottom: 84px;
 }
 
@@ -2099,11 +2395,12 @@
 @media (max-width: 767px) {
   .message {
     background-image: url("../img/message/bg_sp.webp");
-    padding-top: 24px;
+    padding-top: 0;
   }
 
   .message__inner {
     padding-inline: 16px;
+    padding-top: 16px;
     padding-bottom: 52px;
   }
 
@@ -2144,7 +2441,7 @@
   position: relative;
   background-color: var(--color-cream);
   padding: 56px 0 0;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .flow__bg-deco-top {
@@ -2337,7 +2634,7 @@
   }
 
   .flow__title {
-    font-size: 30px;
+    font-size: 27px;
   }
 
   .flow__lead {
@@ -2345,14 +2642,25 @@
   }
 
   .flow__list {
-    gap: 32px;
+    gap: 28px;
   }
 
+  /* SP sticky stacking cards (01 -> 06) */
   .flow-card {
+    position: sticky;
+    top: var(--stack-top, -9999px);
+    z-index: 1;
     grid-template-columns: 1fr;
     gap: 18px;
     padding: 24px 22px 26px;
   }
+
+  .flow-card:nth-child(1) { z-index: 1; }
+  .flow-card:nth-child(2) { z-index: 2; }
+  .flow-card:nth-child(3) { z-index: 3; }
+  .flow-card:nth-child(4) { z-index: 4; }
+  .flow-card:nth-child(5) { z-index: 5; }
+  .flow-card:nth-child(6) { z-index: 6; }
 
   .flow-card:not(:last-child)::after {
     left: 44px;

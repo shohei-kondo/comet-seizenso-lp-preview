@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COMET 生前式 — Simulation logic (provisional, 2026-12-22 / W20b)
+   COMET 生前式 — Simulation logic (provisional, 2026-12-22 / W20c)
    Answers stay in memory. sessionStorage is written only on consult.
    Internal keys q1=人数 q2=会場 q3=やりたいこと q4=大切にしたいこと stay.
    Visual order (W20b): Q1 想い → Q2 やりたいこと → Q3 会場 → Q4 人数.
@@ -8,7 +8,8 @@
 (function () {
   "use strict";
 
-  var AUTO_MS = 3000;
+  var AUTO_MS_SINGLE = 500;
+  var AUTO_MS_MULTI = 3000;
   var VARIANT = (document.body && document.body.getAttribute("data-sim-variant")) || "a";
 
   /* Visual step 1–4 → illustration of the matching topic */
@@ -33,7 +34,7 @@
       label: "一緒に決めていきたい",
       count: 50,
       people: "50名前後",
-      note: "※人数が決まっていないため、50名前後で仮に計算しています"
+      note: "※人数が未確定のため、50名前後を想定して計算しています"
     }
   };
 
@@ -55,7 +56,7 @@
     live: { label: "楽器の生演奏や歌", min: 10, max: 20, extra: false, program: "ご本人や仲間による演奏・歌", short: "楽器の生演奏や歌" },
     perf: { label: "プロによるパフォーマンス", min: 10, max: 20, extra: false, program: "プロによる特別パフォーマンス", short: "プロによるパフォーマンス" },
     food: { label: "マグロの解体ショー等特別な食の演出", min: 0, max: 0, extra: true, extraKind: "estimate", program: "特別な食の演出", short: "特別な食の演出" },
-    hair: { label: "ヘアメイク・メイク", min: 5, max: 5, extra: false, program: "", short: "ヘアメイク・メイク" },
+    hair: { label: "プロのヘアアレンジ・メイク", min: 5, max: 5, extra: false, program: "", short: "プロのヘアアレンジ・メイク" },
     photo: { label: "当日の様子を写真や動画に残す", min: 5, max: 7, extra: false, program: "", short: "当日の様子を写真や動画に残す" },
     online: { label: "オンラインで参加できるようにする", min: 0, max: 0, extra: true, extraKind: "estimate", program: "オンライン参加の皆様とのご挨拶", short: "オンライン参加" },
     flower: { label: "会場を生花で華やかに飾る", min: 0, max: 0, extra: true, extraKind: "estimate", program: "", short: "会場の生花装飾" },
@@ -365,10 +366,21 @@
     if (nextBtn) nextBtn.classList.remove("is-auto");
   }
 
+  function isMultiStep(step) {
+    return step === 2;
+  }
+
+  function autoDelay(step) {
+    return isMultiStep(step) ? AUTO_MS_MULTI : AUTO_MS_SINGLE;
+  }
+
   function announceAuto() {
     if (!liveEl) return;
     liveEl.textContent = "";
-    var msg = state.step === 4 ? "3秒後に結果を表示します" : "3秒後に次の質問へ進みます";
+    var msg;
+    if (state.step === 4) msg = "結果を表示します";
+    else if (isMultiStep(state.step)) msg = "3秒後に次の質問へ進みます";
+    else msg = "次の質問へ進みます";
     window.setTimeout(function () {
       if (liveEl && autoTimer) liveEl.textContent = msg;
     }, 20);
@@ -383,13 +395,15 @@
 
     if (!wasRunning) announceAuto();
 
-    if (!prefersReduced && nextBtn) {
+    var delay = autoDelay(state.step);
+    var showFill = isMultiStep(state.step) && !prefersReduced && nextBtn;
+    if (showFill) {
       nextBtn.classList.remove("is-auto");
       void nextBtn.offsetWidth;
       nextBtn.classList.add("is-auto");
     }
 
-    autoEndsAt = Date.now() + AUTO_MS;
+    autoEndsAt = Date.now() + delay;
     autoTimer = window.setTimeout(function () {
       autoTimer = null;
       autoEndsAt = 0;
@@ -397,7 +411,7 @@
       if (otherInputActive()) return;
       if (!hasAnswer(state.step)) return;
       advance();
-    }, AUTO_MS);
+    }, delay);
   }
 
   function updateSelectMeta() {
@@ -549,77 +563,102 @@
     else clearAuto();
   }
 
-  function renderResult() {
-    var r = compute(state);
+  function fillResult(r) {
+    if (!r) return;
     var isSp = window.matchMedia("(max-width: 767px)").matches;
     var titleEl = document.getElementById("result-title");
     var tagEl = document.getElementById("result-tagline");
+    if (!titleEl) return;
     titleEl.innerHTML = isSp ? (r.titleHtmlSp || r.title) : (r.titleHtml || r.title);
-    tagEl.innerHTML = isSp ? (r.taglineHtmlSp || r.tagline) : r.tagline;
+    if (tagEl) tagEl.innerHTML = isSp ? (r.taglineHtmlSp || r.tagline) : r.tagline;
 
     var hero = document.getElementById("result-hero");
-    hero.src = r.heroPhoto;
-    hero.alt = r.title;
-
-    document.getElementById("result-price").textContent = r.priceLabel;
-    document.getElementById("result-plan").textContent = r.peopleLabel + "／オリジナルプラン";
-
-    var noteEl = document.getElementById("result-people-note");
-    if (r.peopleNote) {
-      noteEl.hidden = false;
-      noteEl.textContent = r.peopleNote;
-    } else {
-      noteEl.hidden = true;
-      noteEl.textContent = "";
+    if (hero) {
+      hero.src = r.heroPhoto;
+      hero.alt = r.title;
     }
 
-    document.getElementById("result-fee").textContent = r.feeLabel;
-    var netEl = document.getElementById("result-net");
-    var netBox = netEl.closest(".sim-result__fee-box");
-    netEl.textContent = r.netLabel;
-    if (netBox) netBox.classList.toggle("is-message", r.net <= 0);
+    var priceEl = document.getElementById("result-price");
+    if (priceEl) priceEl.textContent = r.priceLabel;
+    var planEl = document.getElementById("result-plan");
+    if (planEl) planEl.textContent = r.peopleLabel + "／オリジナルプラン";
 
-    document.getElementById("bd-total").textContent = r.totalLabel;
-    document.getElementById("bd-base").textContent = r.baseLabel;
-    document.getElementById("bd-unit").textContent = r.unitNote;
-    document.getElementById("bd-opt-total").textContent = r.optTotalLabel;
+    var noteEl = document.getElementById("result-people-note");
+    if (noteEl) {
+      if (r.peopleNote) {
+        noteEl.hidden = false;
+        noteEl.textContent = r.peopleNote;
+      } else {
+        noteEl.hidden = true;
+        noteEl.textContent = "";
+      }
+    }
+
+    var feeEl = document.getElementById("result-fee");
+    if (feeEl) feeEl.textContent = r.feeLabel;
+    var netEl = document.getElementById("result-net");
+    if (netEl) {
+      var netBox = netEl.closest(".sim-result__fee-box");
+      netEl.textContent = r.netLabel;
+      if (netBox) netBox.classList.toggle("is-message", r.net <= 0);
+    }
+
+    var bdTotal = document.getElementById("bd-total");
+    var bdBase = document.getElementById("bd-base");
+    var bdUnit = document.getElementById("bd-unit");
+    var bdOpt = document.getElementById("bd-opt-total");
+    if (bdTotal) bdTotal.textContent = r.totalLabel;
+    if (bdBase) bdBase.textContent = r.baseLabel;
+    if (bdUnit) bdUnit.textContent = r.unitNote;
+    if (bdOpt) bdOpt.textContent = r.optTotalLabel;
 
     var ul = document.getElementById("bd-items");
-    ul.innerHTML = "";
-    r.breakdown.forEach(function (item) {
-      var li = document.createElement("li");
-      var s1 = document.createElement("span");
-      s1.textContent = item.discuss ? item.label : item.label;
-      var s2 = document.createElement("span");
-      s2.textContent = item.discuss ? "" : item.price;
-      if (item.discuss) {
-        li.appendChild(s1);
-      } else {
-        li.appendChild(s1);
-        li.appendChild(s2);
-      }
-      ul.appendChild(li);
-    });
+    if (ul) {
+      ul.innerHTML = "";
+      r.breakdown.forEach(function (item) {
+        var li = document.createElement("li");
+        var s1 = document.createElement("span");
+        s1.textContent = item.label;
+        if (item.discuss) {
+          li.appendChild(s1);
+        } else {
+          var s2 = document.createElement("span");
+          s2.textContent = item.price;
+          li.appendChild(s1);
+          li.appendChild(s2);
+        }
+        ul.appendChild(li);
+      });
+    }
 
-    document.getElementById("result-venue").textContent = r.venueLabel;
+    var venueEl = document.getElementById("result-venue");
+    if (venueEl) venueEl.textContent = r.venueLabel;
     var vp = document.getElementById("result-venue-photo");
-    vp.src = r.venuePhoto;
-    vp.alt = r.venueLabel;
+    if (vp) {
+      vp.src = r.venuePhoto;
+      vp.alt = r.venueLabel;
+    }
 
     var ol = document.getElementById("result-program");
-    ol.innerHTML = "";
-    r.program.forEach(function (p) {
-      var li = document.createElement("li");
-      li.textContent = p;
-      ol.appendChild(li);
-    });
+    if (ol) {
+      ol.innerHTML = "";
+      r.program.forEach(function (p) {
+        var li = document.createElement("li");
+        li.textContent = p;
+        ol.appendChild(li);
+      });
+    }
     var consultNote = document.getElementById("result-program-consult");
-    consultNote.hidden = !r.programConsult;
+    if (consultNote) consultNote.hidden = !r.programConsult;
 
     var bdTrigger = document.getElementById("breakdown-trigger");
     var bdWrap = document.getElementById("sim-breakdown");
-    bdTrigger.setAttribute("aria-expanded", "false");
+    if (bdTrigger) bdTrigger.setAttribute("aria-expanded", "false");
     if (bdWrap) bdWrap.classList.remove("is-open");
+  }
+
+  function renderResult() {
+    fillResult(compute(state));
   }
 
   function showResult() {
@@ -641,78 +680,205 @@
     goTo(1, true);
   }
 
-  /* Events ------------------------------------------------------------- */
-
-  document.querySelectorAll(".sim-choice").forEach(function (btn) {
+  function bindBreakdown() {
+    var btn = document.getElementById("breakdown-trigger");
+    if (!btn) return;
     btn.addEventListener("click", function () {
-      var q = Number(btn.getAttribute("data-q"));
-      var value = btn.getAttribute("data-value");
-      if (q === 3) toggleQ3(value);
-      else selectQ1or2or4(q, value);
-      afterChoice(q, value);
+      var wrap = document.getElementById("sim-breakdown");
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      if (wrap) wrap.classList.toggle("is-open", !open);
     });
-  });
+  }
 
-  if (otherInput) {
-    otherInput.addEventListener("input", function () {
-      state.q3Other = otherInput.value;
-      clearAuto();
-    });
-    otherInput.addEventListener("focus", function () {
-      clearAuto();
-    });
-    otherInput.addEventListener("blur", function () {
-      if (state.step === 2 && state.q3.indexOf("other") !== -1 && hasAnswer(2)) {
-        startAuto();
+  function keyByLabel(map, label) {
+    if (!label) return null;
+    var keys = Object.keys(map);
+    for (var i = 0; i < keys.length; i++) {
+      if (map[keys[i]].label === label) return keys[i];
+    }
+    return null;
+  }
+
+  function answersFromContact(c) {
+    if (!c || typeof c !== "object") return null;
+    var q4 = keyByLabel(Q4, c["大切にしたいこと"]);
+    var q2 = keyByLabel(Q2, c["会場"]);
+    var q1 = null;
+    Object.keys(Q1).forEach(function (k) {
+      var p = Q1[k];
+      var peopleStr = p.people + (p.note ? "（" + p.note.replace(/^※/, "") + "）" : "");
+      if (c["人数"] === peopleStr || (typeof c["人数"] === "string" && c["人数"].indexOf(p.people) === 0)) {
+        if (!q1) q1 = k;
       }
     });
+    var q3 = [];
+    var q3Other = "";
+    var want = c["やりたいこと"] || "";
+    if (want) {
+      want.split(" / ").forEach(function (part) {
+        var k = keyByLabel(Q3, part);
+        if (k) {
+          q3.push(k);
+        } else if (part.indexOf("その他も相談したい") === 0) {
+          q3.push("other");
+          var idx = part.indexOf("：");
+          if (idx !== -1) q3Other = part.slice(idx + 1);
+        } else if (part === "ヘアメイク・メイク") {
+          q3.push("hair");
+        }
+      });
+    }
+    if (!q1 && !q2 && !q4 && !q3.length) return null;
+    return { q1: q1, q2: q2, q3: q3, q3Other: q3Other, q4: q4 };
   }
 
-  var otherTitle = document.querySelector(".sim-other__title");
-  if (otherTitle) {
-    otherTitle.addEventListener("click", function () {
-      toggleQ3("other");
-      afterChoice(3, "other");
+  function parseStored(raw) {
+    var parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    if (!parsed || typeof parsed !== "object") return null;
+    if (parsed.answers && parsed.contact) {
+      return { answers: parsed.answers, contact: parsed.contact };
+    }
+    return { answers: answersFromContact(parsed), contact: parsed };
+  }
+
+  function initContactSummary() {
+    var wrap = document.getElementById("sim-summary");
+    var content = document.getElementById("sim-summary-content");
+    if (!wrap || !content) return;
+    var raw = "";
+    try { raw = sessionStorage.getItem("comet_sim_result") || ""; } catch (e) { raw = ""; }
+    if (!raw.trim()) return;
+    wrap.hidden = false;
+    try {
+      var stored = parseStored(raw);
+      if (stored && stored.answers && stored.answers.q1 && stored.answers.q2 && stored.answers.q4) {
+        fillResult(compute(stored.answers));
+      } else if (stored && stored.contact) {
+        fillResultFromContact(stored.contact);
+      }
+    } catch (e) {
+      /* keep markup empty */
+    }
+    bindBreakdown();
+  }
+
+  function fillResultFromContact(c) {
+    var titleEl = document.getElementById("result-title");
+    if (titleEl) titleEl.textContent = c["会のかたち"] || "";
+    var tagEl = document.getElementById("result-tagline");
+    if (tagEl) tagEl.textContent = "";
+    var priceEl = document.getElementById("result-price");
+    if (priceEl) priceEl.textContent = c["参考価格"] || "";
+    var planEl = document.getElementById("result-plan");
+    if (planEl) planEl.textContent = c["人数"] || "";
+    var feeEl = document.getElementById("result-fee");
+    if (feeEl) feeEl.textContent = c["会費の目安"] || "";
+    var netEl = document.getElementById("result-net");
+    if (netEl) {
+      netEl.textContent = c["実質負担"] || "";
+      var netBox = netEl.closest(".sim-result__fee-box");
+      if (netBox) netBox.classList.toggle("is-message", (c["実質負担"] || "").indexOf("会費の範囲") !== -1);
+    }
+    var venueEl = document.getElementById("result-venue");
+    if (venueEl) venueEl.textContent = c["おすすめ会場"] || c["会場"] || "";
+    var bdTotal = document.getElementById("bd-total");
+    if (bdTotal) bdTotal.textContent = (c["参考価格"] || "").replace("〜", "");
+    var bdBase = document.getElementById("bd-base");
+    if (bdBase) bdBase.textContent = c["基本料金"] || "";
+    var bdOpt = document.getElementById("bd-opt-total");
+    if (bdOpt) bdOpt.textContent = c["オプション"] || "";
+    var noteEl = document.getElementById("result-people-note");
+    if (noteEl) {
+      var n = c["人数"] || "";
+      var show = n.indexOf("未確定") !== -1 || n.indexOf("仮に計算") !== -1 || n.indexOf("想定して") !== -1;
+      noteEl.hidden = !show;
+      noteEl.textContent = show ? "※" + n.replace(/^.*（/, "").replace(/）$/, "") : "";
+    }
+  }
+
+  /* Events ------------------------------------------------------------- */
+
+  if (quizView) {
+    document.querySelectorAll(".sim-choice").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var q = Number(btn.getAttribute("data-q"));
+        var value = btn.getAttribute("data-value");
+        if (q === 3) toggleQ3(value);
+        else selectQ1or2or4(q, value);
+        afterChoice(q, value);
+      });
+    });
+
+    if (otherInput) {
+      otherInput.addEventListener("input", function () {
+        state.q3Other = otherInput.value;
+        clearAuto();
+      });
+      otherInput.addEventListener("focus", function () {
+        clearAuto();
+      });
+      otherInput.addEventListener("blur", function () {
+        if (state.step === 2 && state.q3.indexOf("other") !== -1 && hasAnswer(2)) {
+          startAuto();
+        }
+      });
+    }
+
+    var otherTitle = document.querySelector(".sim-other__title");
+    if (otherTitle) {
+      otherTitle.addEventListener("click", function () {
+        toggleQ3("other");
+        afterChoice(3, "other");
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        if (nextBtn.disabled) return;
+        clearAuto();
+        advance();
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener("click", function () {
+        clearAuto();
+        if (liveEl) liveEl.textContent = "";
+        if (state.step > 1) goTo(state.step - 1, true);
+      });
+    }
+
+    bindBreakdown();
+
+    var consultBtn = document.getElementById("sim-consult");
+    if (consultBtn) {
+      consultBtn.addEventListener("click", function () {
+        var r = compute(state);
+        try {
+          sessionStorage.setItem("comet_sim_result", JSON.stringify({
+            v: 2,
+            answers: { q1: state.q1, q2: state.q2, q3: state.q3, q3Other: state.q3Other, q4: state.q4 },
+            contact: r.contact
+          }));
+        } catch (e) {
+          /* ignore */
+        }
+        window.location.href = "contact.html";
+      });
+    }
+
+    var retryBtn = document.getElementById("sim-retry");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", function () {
+        resetAll();
+      });
+    }
+
+    window.addEventListener("resize", function () {
+      if (resultView && !resultView.hidden) renderResult();
     });
   }
-
-  nextBtn.addEventListener("click", function () {
-    if (nextBtn.disabled) return;
-    clearAuto();
-    advance();
-  });
-
-  backBtn.addEventListener("click", function () {
-    clearAuto();
-    if (liveEl) liveEl.textContent = "";
-    if (state.step > 1) goTo(state.step - 1, true);
-  });
-
-  document.getElementById("breakdown-trigger").addEventListener("click", function () {
-    var btn = document.getElementById("breakdown-trigger");
-    var wrap = document.getElementById("sim-breakdown");
-    var open = btn.getAttribute("aria-expanded") === "true";
-    btn.setAttribute("aria-expanded", open ? "false" : "true");
-    if (wrap) wrap.classList.toggle("is-open", !open);
-  });
-
-  document.getElementById("sim-consult").addEventListener("click", function () {
-    var r = compute(state);
-    try {
-      sessionStorage.setItem("comet_sim_result", JSON.stringify(r.contact));
-    } catch (e) {
-      /* ignore */
-    }
-    window.location.href = "contact.html";
-  });
-
-  document.getElementById("sim-retry").addEventListener("click", function () {
-    resetAll();
-  });
-
-  window.addEventListener("resize", function () {
-    if (!resultView.hidden) renderResult();
-  });
 
   /* Self-check of the four leader scenarios (dev helper) */
   function selfCheck() {
@@ -770,9 +936,15 @@
     isAutoRunning: function () { return !!autoTimer; },
     autoRemaining: function () { return autoTimer ? Math.max(0, autoEndsAt - Date.now()) : 0; },
     variant: VARIANT,
-    AUTO_MS: AUTO_MS
+    AUTO_MS_SINGLE: AUTO_MS_SINGLE,
+    AUTO_MS_MULTI: AUTO_MS_MULTI,
+    fillResult: fillResult,
+    parseStored: parseStored
   };
 
-  updateProgress();
-  syncChoices();
+  if (quizView) {
+    updateProgress();
+    syncChoices();
+  }
+  initContactSummary();
 })();
