@@ -2971,3 +2971,14 @@
     margin-bottom: 28px;
   }
 }
+
+/* SP 短縮版（index_short.html のみ。make_index_short.py で生成） */
+@media (max-width: 767px) {
+  .page-lp--short .short-sp-hide {
+    display: none;
+  }
+
+  .page-lp--short .price-card__list-title::after {
+    content: "（一部）";
+  }
+}
