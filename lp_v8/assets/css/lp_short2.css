@@ -167,28 +167,27 @@
   .page-lp--bold .message__card { padding: 18px 16px 18px; }
   .page-lp--bold .message__top { grid-template-columns: 108px minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 12px; }
   .page-lp--bold .message__photo { order: -1; width: 108px; height: 108px; aspect-ratio: auto; border-radius: 50%; overflow: hidden; margin: 0; }
+  .page-lp--bold .message__photo img { transform: scale(1.45); transform-origin: 50% 8%; }
   .page-lp--bold .message__head-col .section-en { font-size: 14px; margin-bottom: 0; }
   .page-lp--bold .message__title { font-size: 20px; margin-bottom: 6px; }
   .page-lp--bold .message__sign { padding-top: 6px; justify-content: flex-start; gap: 8px; }
   .page-lp--bold .message__role { font-size: 12px; }
   .page-lp--bold .message__name { font-size: 15px; }
   .page-lp--bold .message__body { font-size: 15px; line-height: 1.75; gap: 12px; }
-  /* ---- 07 Flow：縦並び＋重なるスクロール（止まる位置は lp.js）。写真は低めの帯に ---- */
+  /* ---- 07 Flow：縦並び＋重なるスクロール（止まる位置は lp.js）。写真は下に低めの帯で ---- */
   .page-lp--bold .flow { padding-top: 14px; }
   .page-lp--bold .flow__inner { padding-bottom: 18px; }
   .page-lp--bold .flow__header { margin-bottom: 10px; }
   .page-lp--bold .flow__title { font-size: 24px; }
   .page-lp--bold .flow__lead { font-size: 15px; }
   .page-lp--bold .flow__list { gap: 20px; }
-  .page-lp--bold .flow-card { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 0 18px 18px; overflow: hidden; }
-  .page-lp--bold .flow-card::after { display: none; }
-  .page-lp--bold .flow-card__photo { order: -1; flex: none; width: auto; height: 124px; aspect-ratio: auto; margin: 0 -18px; border-radius: 0; }
-  .page-lp--bold .flow-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .page-lp--bold .flow-card { gap: 12px; padding: 16px 18px 0; overflow: hidden; }
+  .page-lp--bold .flow-card__photo { min-height: 116px; aspect-ratio: auto; width: auto; margin: 0 -18px; border-radius: 0; }
   .page-lp--bold .flow-card__head { flex-direction: row; align-items: baseline; gap: 10px; margin-bottom: 8px; padding-bottom: 6px; }
   .page-lp--bold .flow-card__num { font-size: 24px; }
   .page-lp--bold .flow-card__title { font-size: 18px; }
   .page-lp--bold .flow-card__text { font-size: 15px; line-height: 1.7; }
-  .page-lp--bold .flow-card__gold-deco { top: 100px; right: 0; width: 80px; z-index: 2; }
+  .page-lp--bold .flow-card__gold-deco { top: 0; right: 0; width: 80px; }
 
   .page-lp--bold .feature__title,
   .page-lp--bold .feature-split__heading,

@@ -163,22 +163,27 @@
      Tall cards get a negative top, so the next card never hides unread text.
      ------------------------------------------------------------------------ */
   var stackMq = window.matchMedia('(max-width: 767px)');
-  var stackGroups = ['.feature-block', '.flow-card'].map(function (sel) {
-    return Array.prototype.slice.call(document.querySelectorAll(sel));
-  });
+  var featureCards = Array.prototype.slice.call(document.querySelectorAll('.feature-block'));
+  var flowCards = Array.prototype.slice.call(document.querySelectorAll('.flow-card'));
 
   function layoutStack() {
+    flowCards.forEach(function (card) { card.style.minHeight = ''; });
     if (!stackMq.matches) return;
     var bar = document.querySelector('.sp-sticky-cta');
     // clientHeight does not change while the mobile address bar collapses.
     var readable = document.documentElement.clientHeight - (bar ? bar.offsetHeight + 10 : 0) - 34;
-    stackGroups.forEach(function (cards) {
-      var prevTop = 52;
-      cards.forEach(function (card) {
-        // Never sit more than 12px below the previous card, so its heading stays covered.
-        prevTop = Math.min(prevTop + 12, readable - card.offsetHeight);
-        card.style.setProperty('--stack-top', prevTop + 'px');
-      });
+
+    var prevTop = 52;
+    featureCards.forEach(function (card) {
+      prevTop = Math.min(prevTop, readable - card.offsetHeight);
+      card.style.setProperty('--stack-top', prevTop + 'px');
+    });
+
+    // Flow: same height and same position, so every step lands exactly on the previous one.
+    var tallest = flowCards.reduce(function (h, card) { return Math.max(h, card.offsetHeight); }, 0);
+    flowCards.forEach(function (card) {
+      card.style.minHeight = tallest + 'px';
+      card.style.setProperty('--stack-top', Math.min(52, readable - tallest) + 'px');
     });
   }
 
@@ -187,8 +192,6 @@
   window.addEventListener('load', layoutStack);
   if ('ResizeObserver' in window) {
     var stackObserver = new ResizeObserver(layoutStack);
-    stackGroups.forEach(function (cards) {
-      cards.forEach(function (card) { stackObserver.observe(card); });
-    });
+    featureCards.concat(flowCards).forEach(function (card) { stackObserver.observe(card); });
   }
 })();

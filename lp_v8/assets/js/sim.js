@@ -83,7 +83,7 @@
       titleHtml: "好きなことを詰め込んで、みんなで笑い合う会",
       titleHtmlSp: "好きなことを詰め込んで、<br>みんなで笑い合う会",
       tagline: "あなたらしさを、みんなで楽しむ1日に",
-      taglineHtmlSp: "あなたらしさを、みんなで楽しむ1日に",
+      taglineHtmlSp: "あなたらしさを、<br>みんなで楽しむ1日に",
       program: ["ご本人の趣味を楽しむ時間"],
       photo: "assets/img/fv/slider01_pc.webp"
     },
@@ -93,7 +93,7 @@
       titleHtml: "支えてくれた人たちへ「ありがとう」を伝える会",
       titleHtmlSp: "支えてくれた人たちへ<br>「ありがとう」を伝える会",
       tagline: "感謝の気持ちを、直接言葉にして届ける1日に",
-      taglineHtmlSp: "感謝の気持ちを、直接言葉にして届ける1日に",
+      taglineHtmlSp: "感謝の気持ちを、<br>直接言葉にして届ける1日に",
       program: ["お世話になった方への感謝の言葉"],
       photo: "assets/img/offer/photo01.webp"
     },
@@ -101,9 +101,9 @@
       label: "これからの人生が、もっと楽しみになる一日にしたい",
       title: "これからの人生を祝う、門出の会",
       titleHtml: "これからの人生を祝う、門出の会",
-      titleHtmlSp: "これからの人生を祝う、門出の会",
+      titleHtmlSp: "これからの人生を祝う、<br>門出の会",
       tagline: "新しい毎日が楽しみになる1日に",
-      taglineHtmlSp: "新しい毎日が楽しみになる1日に",
+      taglineHtmlSp: "新しい毎日が<br>楽しみになる1日に",
       program: ["これからの抱負の発表"],
       photo: "assets/img/fv/slider02_pc.webp"
     },
@@ -111,9 +111,9 @@
       label: "家族や仲間と、何年先も語り合える思い出を作りたい",
       title: "何年先も語り合える、記念の会",
       titleHtml: "何年先も語り合える、記念の会",
-      titleHtmlSp: "何年先も語り合える、記念の会",
+      titleHtmlSp: "何年先も語り合える、<br>記念の会",
       tagline: "みんなの心に残る思い出をつくる1日に",
-      taglineHtmlSp: "みんなの心に残る思い出をつくる1日に",
+      taglineHtmlSp: "みんなの心に残る<br>思い出をつくる1日に",
       program: ["ご友人・ご家族からのメッセージ"],
       photo: "assets/img/feature/photo1_1.webp"
     },
@@ -123,7 +123,7 @@
       titleHtml: "あなたらしい会を、一緒に考えましょう",
       titleHtmlSp: "あなたらしい会を、<br>一緒に考えましょう",
       tagline: "面談でご希望を伺いながら形にしていきます",
-      taglineHtmlSp: "面談でご希望を伺いながら形にしていきます",
+      taglineHtmlSp: "面談でご希望を伺いながら<br>形にしていきます",
       program: [],
       photo: "assets/img/price/photo01.webp"
     }
@@ -443,6 +443,9 @@
     backBtn.hidden = state.step === 1;
     if (backSpacer) backSpacer.hidden = state.step !== 1;
     nextBtn.disabled = !hasAnswer(state.step);
+    // 1つだけ選ぶ質問は、選ぶと自動で進むので「次へ」を出さない
+    nextBtn.hidden = !isMultiStep(state.step);
+    nextBtn.parentNode.hidden = state.step === 1;
     if (nextLabel) {
       nextLabel.innerHTML = state.step === 4
         ? "結果をみる"

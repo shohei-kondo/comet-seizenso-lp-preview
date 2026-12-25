@@ -18,8 +18,8 @@
   --color-cream: #fcf7e3;
   --color-washi: #f4edd6;
   --color-white: #ffffff;
-  --color-text: #333333;
-  --color-text-light: #555555;
+  --color-text: #4d4d4d;
+  --color-text-light: #4d4d4d;
   --color-border: #cccccc;
   --color-required: #ca2525;
   --color-badge-gray: #d9d9d9;
@@ -724,7 +724,7 @@ figure {
   justify-content: center;
   width: 24px;
   height: 24px;
-  color: #111111;
+  color: #000000; /* 各社指定の黒 */
 }
 
 a.site-footer__sns-icon {
@@ -1340,4 +1340,13 @@ a.site-footer__sns-icon:focus-visible {
     transform: none !important;
     clip-path: none !important;
   }
+}
+
+/* シミュレーション以降のページ：フッターは下線より下の情報だけ（途中離脱を防ぐ） */
+.site-footer.site-footer--slim {
+  padding-top: 28px;
+}
+
+.site-footer--slim .site-footer__bottom {
+  padding-top: 24px;
 }
