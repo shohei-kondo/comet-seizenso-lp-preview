@@ -1310,3 +1310,8 @@ body[data-sim-variant="b"] .sim-panel[data-select="multi"] .sim-choice[aria-pres
     padding-right: 14px;
   }
 }
+
+/* 行末に1文字だけ残る折り返しを防ぐ */
+.sim-choice[data-q="3"] {
+  text-wrap: balance;
+}
