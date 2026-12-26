@@ -11,7 +11,9 @@ Figma デザイン（`input/figma_export_20261221/`）および実装仕様（`o
 
 ```text
 output/lp_v8/
-  index.html                  … LP本体（全10セクション：Header / FV / Problem / Offer / Feature 01-03 / Price / Message / Flow 01-06 / FAQ / CTA / Footer）
+  index.html                  … 採用版LP本体。PC＋スマホ短縮（2026-12-26 一本化。以後はこのファイルを直接直す）（全10セクション：Header / FV / Problem / Offer / Feature 01-03 / Price / Message / Flow 01-06 / FAQ / CTA / Footer）
+  index_full.html / index_short2.html … 参考用の旧版（本番には入れない）
+  index_short.html            … index.html への転送のみ（共有済みURL用。本番には入れない）
   contact.html                … お問い合わせ・ご相談ページ（バリデーション・プライバシーポリシーモーダル・送信完了切替・シミュレーション結果枠）
   assets/
     css/

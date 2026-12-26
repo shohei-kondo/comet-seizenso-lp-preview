@@ -3098,7 +3098,7 @@
   }
 }
 
-/* SP 短縮版（index_short.html のみ。make_index_short.py で生成） */
+/* SP 短縮版（採用版 index.html（スマホで隠す行に .short-sp-hide）） */
 @media (max-width: 767px) {
   .page-lp--short .short-sp-hide {
     display: none;
